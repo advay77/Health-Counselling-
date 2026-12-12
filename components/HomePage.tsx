@@ -19,7 +19,7 @@ const homeServices = [
   { n: "02", t: "College prediction", d: "Likely colleges from your rank, category and preferences." },
   { n: "03", t: "NRI quota", d: "Eligibility, documents and colleges with NRI seats." },
   { n: "04", t: "Management quota", d: "Private college shortlists by budget, start to allotment." },
-  { n: "05", t: "Students abroad", d: "Remote counselling for seats in Indian colleges." },
+  { n: "05", t: "Study in abroad", d: "For those students who are looking for MBBS in low budget." },
   { n: "06", t: "Document prep", d: "Checklists and reporting-day support for every round." },
 ];
 const journey = [
@@ -101,7 +101,7 @@ export function HomePage() {
               </Link>
             </div>
             <div className="rise d4" style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 28, fontSize: 13, fontWeight: 600, color: "#40524F" }}>
-              <span style={{ background: "#E6F4EF", padding: "8px 14px", borderRadius: 999 }}>✓ 4–5 years experience</span>
+              <span style={{ background: "#E6F4EF", padding: "8px 14px", borderRadius: 999 }}>✓ 5–6 years experience</span>
               <span style={{ background: "#E6F4EF", padding: "8px 14px", borderRadius: 999 }}>✓ Free first call</span>
               <span style={{ background: "#E6F4EF", padding: "8px 14px", borderRadius: 999 }}>✓ Every quota covered</span>
             </div>
@@ -117,6 +117,7 @@ export function HomePage() {
               </div>
               <div className="spinr-fast" style={{ position: "absolute", inset: "27%", border: "2px solid #CDEFE4", borderRadius: "50%" }}>
                 <span className="spin-fast" style={{ position: "absolute", top: -16, left: "50%", marginLeft: -50, width: 100, textAlign: "center", background: "#0D9488", color: "#FFFFFF", borderRadius: 999, padding: "7px 0", fontWeight: 700, fontSize: 13 }}>AIQ 15%</span>
+                <span className="spin-fast" style={{ position: "absolute", right: -72, top: "50%", marginTop: -15, width: 124, textAlign: "center", background: "#0B2E2C", color: "#FFFFFF", borderRadius: 999, padding: "7px 0", fontWeight: 700, fontSize: 12 }}>Deemed 100%</span>
                 <span className="spin-fast" style={{ position: "absolute", bottom: -16, left: "50%", marginLeft: -50, width: 100, textAlign: "center", background: "#FF6B4A", color: "#1F0C06", borderRadius: 999, padding: "7px 0", fontWeight: 700, fontSize: 13 }}>State 85%</span>
               </div>
               <div style={{ position: "absolute", inset: "36%", borderRadius: "50%", background: "#0B2E2C", color: "#FFFFFF", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", boxShadow: "0 30px 60px -20px rgba(11,46,44,.6)" }}>

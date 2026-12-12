@@ -3,7 +3,7 @@ export const legalContact = {
   website: "https://www.aatryecounselling.in",
   phone: "+91 9211203953",
   phoneHref: "tel:+919211203953",
-  email: "consultingaatrye@gmail.com",
+  email: "aatryeconsulting@gmail.com",
   address: "Delhi, India",
   effective: "12 December 2026",
 };
@@ -387,7 +387,7 @@ export const paymentPolicy: LegalDoc = {
       title: "9. Refund Request Procedure",
       blocks: [
         { type: "p", text: "Candidates should submit requests through:" },
-        { type: "ul", items: ["WhatsApp: +91 9211203953", "Email: consultingaatrye@gmail.com"] },
+        { type: "ul", items: ["WhatsApp: +91 9211203953", "Email: aatryeconsulting@gmail.com"] },
         { type: "p", text: "Please include:" },
         { type: "ul", items: ["Candidate's full name.", "Registered mobile number.", "Service purchased.", "Payment amount and date.", "Transaction reference.", "Reason for the request."] },
         { type: "p", text: "Aatrye may request additional information reasonably necessary to verify the request." },

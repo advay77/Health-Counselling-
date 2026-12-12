@@ -25,18 +25,19 @@ export function ServicesPage() {
             </p>
           </div>
           <div className="pop d2" style={{ flex: "1 1 340px", minWidth: 0 }}>
-            <svg viewBox="0 0 400 300" style={{ width: "100%", maxWidth: 440, height: "auto", display: "block", margin: "0 auto" }} role="img" aria-label="Routes from NEET rank to a medical seat">
-              <path className="draw" d="M40 250 C 120 250, 120 150, 200 150" stroke="#14B8A6" strokeWidth="4" fill="none" strokeLinecap="round" />
-              <path className="draw" d="M40 250 C 140 250, 150 60, 240 60" stroke="#FF6B4A" strokeWidth="4" fill="none" strokeLinecap="round" style={{ animationDelay: ".8s" }} />
-              <path className="draw" d="M40 250 C 160 250, 200 230, 300 230" stroke="#FFC94D" strokeWidth="4" fill="none" strokeLinecap="round" style={{ animationDelay: "1.2s" }} />
-              <circle cx="40" cy="250" r="16" fill="#0B2E2C" />
-              <text x="40" y="285" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0B2E2C" fontFamily="Plus Jakarta Sans">Rank</text>
-              <rect x="200" y="132" width="110" height="36" rx="18" fill="#FFFFFF" stroke="#14B8A6" strokeWidth="2" />
-              <text x="255" y="155" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0B2E2C" fontFamily="Plus Jakarta Sans">State quota</text>
-              <rect x="240" y="42" width="100" height="36" rx="18" fill="#FFFFFF" stroke="#FF6B4A" strokeWidth="2" />
-              <text x="290" y="65" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0B2E2C" fontFamily="Plus Jakarta Sans">AIQ · MCC</text>
-              <rect x="300" y="212" width="96" height="36" rx="18" fill="#FFFFFF" stroke="#FFC94D" strokeWidth="2" />
-              <text x="348" y="235" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0B2E2C" fontFamily="Plus Jakarta Sans">Private</text>
+            <svg viewBox="0 0 560 320" style={{ width: "100%", maxWidth: 560, height: "auto", display: "block", margin: "0 auto" }} role="img" aria-label="Routes from NEET rank to a medical seat">
+              <path className="draw" d="M48 230 C 140 230, 150 148, 200 148" stroke="#14B8A6" strokeWidth="4" fill="none" strokeLinecap="round" />
+              <path className="draw" d="M48 230 C 150 230, 170 48, 280 48" stroke="#FF6B4A" strokeWidth="4" fill="none" strokeLinecap="round" style={{ animationDelay: ".8s" }} />
+              <path className="draw" d="M48 230 C 170 240, 240 268, 330 268" stroke="#FFC94D" strokeWidth="4" fill="none" strokeLinecap="round" style={{ animationDelay: "1.2s" }} />
+              <circle cx="48" cy="230" r="16" fill="#0B2E2C" />
+              <text x="48" y="268" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0B2E2C" fontFamily="Plus Jakarta Sans">Rank</text>
+              <rect x="188" y="118" width="248" height="52" rx="26" fill="#FFFFFF" stroke="#14B8A6" strokeWidth="2" />
+              <text x="312" y="140" textAnchor="middle" fontSize="14" fontWeight="700" fill="#0B2E2C" fontFamily="Plus Jakarta Sans">State quota</text>
+              <text x="312" y="158" textAnchor="middle" fontSize="12" fontWeight="600" fill="#40524F" fontFamily="Plus Jakarta Sans">(government/private)</text>
+              <rect x="268" y="26" width="196" height="40" rx="20" fill="#FFFFFF" stroke="#FF6B4A" strokeWidth="2" />
+              <text x="366" y="51" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0B2E2C" fontFamily="Plus Jakarta Sans">MCC (AIQ/Deemed)</text>
+              <rect x="328" y="248" width="176" height="40" rx="20" fill="#FFFFFF" stroke="#FFC94D" strokeWidth="2" />
+              <text x="416" y="273" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0B2E2C" fontFamily="Plus Jakarta Sans">Management/NRI</text>
             </svg>
           </div>
         </div>

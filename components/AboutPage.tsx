@@ -16,12 +16,6 @@ const steps = [
   { n: 5, t: "Documents & reporting", d: "Checklists and support until you join your college." },
 ];
 
-const team = [
-  { bg: "#CDEFE4", role: "[Role, e.g. Founder & lead counsellor]" },
-  { bg: "#FFE3D6", role: "[Role]" },
-  { bg: "#FFEFC2", role: "[Role]" },
-];
-
 export function AboutPage() {
   return (
     <>
@@ -44,7 +38,7 @@ export function AboutPage() {
             <div className="float" style={{ background: "#FFFFFF", borderRadius: 32, padding: 32, boxShadow: "0 30px 60px -24px rgba(11,46,44,.35)" }}>
               <img src="/logo.webp" alt="Aatrye Consultancy — Empowering career journeys" style={{ width: "100%", height: "auto", display: "block" }} />
             </div>
-            <div className="float2" style={{ position: "absolute", left: -18, bottom: -26, background: "#0B2E2C", color: "#FFFFFF", borderRadius: 18, padding: "14px 18px", fontWeight: 700, fontSize: 14 }}>4–5 years guiding aspirants</div>
+            <div className="float2" style={{ position: "absolute", left: -18, bottom: -26, background: "#0B2E2C", color: "#FFFFFF", borderRadius: 18, padding: "14px 18px", fontWeight: 700, fontSize: 14 }}>5–6 years guiding aspirants</div>
           </div>
         </div>
       </section>
@@ -52,7 +46,7 @@ export function AboutPage() {
       <section style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(56px, 7vw, 104px) 20px", display: "flex", flexWrap: "wrap", gap: 40 }}>
         <div className="reveal" style={{ flex: "1 1 440px", minWidth: 0 }}>
           <h2 style={{ margin: "0 0 18px", fontFamily: display, fontSize: "clamp(32px, 3.6vw, 52px)", lineHeight: 1.05, fontWeight: 800 }}>Who we are</h2>
-          <p style={{ margin: 0, fontSize: 17, lineHeight: 1.8, color: "#2C3E3B" }}>AATRYE is a medical education consultancy with 4–5 years of experience guiding aspiring medical professionals. Our team of medical educators, counsellors and industry experts is passionate about helping students reach their goals.</p>
+          <p style={{ margin: 0, fontSize: 17, lineHeight: 1.8, color: "#2C3E3B" }}>AATRYE is a medical education consultancy with 5–6 years of experience guiding aspiring medical professionals. Our team of medical educators, counsellors and industry experts is passionate about helping students reach their goals.</p>
         </div>
         <div style={{ flex: "1 1 440px", minWidth: 0, display: "grid", gap: 16 }}>
           <div className="tilt reveal" style={{ background: "#0B2E2C", color: "#FFFFFF", borderRadius: 28, padding: 28, position: "relative", overflow: "hidden" }}>
@@ -94,21 +88,6 @@ export function AboutPage() {
               <p style={{ margin: 0, fontSize: 16, lineHeight: 1.65, color: "#40524F" }}>{s.d}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section style={{ background: "#FFFFFF" }}>
-        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(72px, 8vw, 112px) 20px" }}>
-          <h2 className="reveal" style={{ margin: "0 0 32px", fontFamily: display, fontSize: "clamp(32px, 3.6vw, 52px)", lineHeight: 1.05, fontWeight: 800 }}>Meet the team</h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 20 }}>
-            {team.map((person) => (
-              <div key={person.bg} className="lift reveal" style={{ background: "#FBF8F3", borderRadius: 26, padding: 16 }}>
-                <div style={{ width: "100%", aspectRatio: "4 / 5", borderRadius: 18, background: person.bg, display: "flex", alignItems: "center", justifyContent: "center", color: "#2C3E3B", fontSize: 14 }}>Team photo</div>
-                <p style={{ margin: "16px 4px 2px", fontFamily: display, fontWeight: 800, fontSize: 20 }}>[Name]</p>
-                <p style={{ margin: "0 4px 6px", fontSize: 14, color: "#40524F" }}>{person.role}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

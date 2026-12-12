@@ -29,7 +29,6 @@ export function ContactPage() {
               <span>
                 <span style={{ display: "block", fontSize: 13, color: "#6B7F7B" }}>Call us</span>
                 <span style={{ display: "block", fontWeight: 700, fontSize: 16 }}>+91 92112 03953</span>
-                <span style={{ display: "block", fontWeight: 700, fontSize: 16 }}>+91 96507 96861</span>
               </span>
             </a>
             <a href="https://wa.me/919211203953" className="lift rise d3" style={{ textDecoration: "none", color: "#0B2E2C", background: "#FFFFFF", border: "1.5px solid #E3EEEA", borderRadius: 24, padding: 22, display: "flex", gap: 14, alignItems: "center" }}>
@@ -39,11 +38,11 @@ export function ContactPage() {
                 <span style={{ display: "block", fontWeight: 700, fontSize: 16 }}>Chat with a counsellor</span>
               </span>
             </a>
-            <a href="mailto:consultingaatrye@gmail.com" className="lift rise d4" style={{ textDecoration: "none", color: "#0B2E2C", background: "#FFFFFF", border: "1.5px solid #E3EEEA", borderRadius: 24, padding: 22, display: "flex", gap: 14, alignItems: "center" }}>
+            <a href="mailto:aatryeconsulting@gmail.com" className="lift rise d4" style={{ textDecoration: "none", color: "#0B2E2C", background: "#FFFFFF", border: "1.5px solid #E3EEEA", borderRadius: 24, padding: 22, display: "flex", gap: 14, alignItems: "center" }}>
               <span style={{ width: 50, height: 50, flex: "none", borderRadius: 16, background: "#FFEFC2", display: "flex", alignItems: "center", justifyContent: "center" }}><MailIcon /></span>
               <span style={{ minWidth: 0 }}>
                 <span style={{ display: "block", fontSize: 13, color: "#6B7F7B" }}>Email</span>
-                <span style={{ display: "block", fontWeight: 700, fontSize: 15, wordBreak: "break-all" }}>consultingaatrye@gmail.com</span>
+                <span style={{ display: "block", fontWeight: 700, fontSize: 15, wordBreak: "break-all" }}>aatryeconsulting@gmail.com</span>
               </span>
             </a>
           </div>

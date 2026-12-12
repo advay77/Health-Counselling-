@@ -46,11 +46,11 @@ export function Footer() {
             </span>
             <span>
               <span style={{ display: "block", marginBottom: 4, fontSize: 12, fontWeight: 700, letterSpacing: 0.4, color: "#FFFFFF" }}>Phone</span>
-              +91 92112 03953<br />+91 96507 96861
+              +91 92112 03953
             </span>
             <span>
               <span style={{ display: "block", marginBottom: 4, fontSize: 12, fontWeight: 700, letterSpacing: 0.4, color: "#FFFFFF" }}>Email</span>
-              consultingaatrye@gmail.com
+              aatryeconsulting@gmail.com
             </span>
             <span>
               <span style={{ display: "block", marginBottom: 4, fontSize: 12, fontWeight: 700, letterSpacing: 0.4, color: "#FFFFFF" }}>Hours</span>

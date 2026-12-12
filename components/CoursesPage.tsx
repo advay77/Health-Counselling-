@@ -19,12 +19,12 @@ export function CoursesPage() {
         <div style={{ position: "relative", maxWidth: 1180, margin: "0 auto", padding: "clamp(48px, 6vw, 88px) clamp(20px, 4vw, 48px)", display: "flex", flexWrap: "wrap", gap: 28, alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ flex: "1 1 480px", minWidth: 0 }}>
             <p className="rise" style={{ margin: "0 0 14px", fontSize: 13, letterSpacing: 2, textTransform: "uppercase", color: "#FFC94D", fontWeight: 700 }}>Courses</p>
-            <h1 className="rise d1" style={{ margin: 0, fontFamily: display, fontSize: "clamp(40px, 5vw, 72px)", lineHeight: 1.02, fontWeight: 800, maxWidth: 720, letterSpacing: -1.2 }}>8 courses. One clear path to each.</h1>
+            <h1 className="rise d1" style={{ margin: 0, fontFamily: display, fontSize: "clamp(40px, 5vw, 72px)", lineHeight: 1.02, fontWeight: 800, maxWidth: 720, letterSpacing: -1.2 }}>9 courses. One clear path to each.</h1>
             <p className="rise d2" style={{ margin: "18px 0 0", fontSize: "clamp(16px, 1.4vw, 19px)", lineHeight: 1.65, color: "#B9D6CE", maxWidth: 560 }}>Tap any card to flip it and see eligibility and careers.</p>
           </div>
           <div aria-hidden="true" style={{ flex: "0 1 300px", display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "center" }}>
             <span className="float" style={{ background: "#FFC94D", color: "#0B2E2C", fontFamily: display, fontWeight: 800, fontSize: "clamp(17px, 1.8vw, 22px)", padding: "10px 22px", borderRadius: 999, transform: "rotate(-6deg)" }}>MBBS</span>
-            <span className="float2" style={{ background: "#FF6B4A", color: "#1F0C06", fontFamily: display, fontWeight: 800, fontSize: "clamp(17px, 1.8vw, 22px)", padding: "10px 22px", borderRadius: 999 }}>MD / MS</span>
+            <span className="float2" style={{ background: "#FF6B4A", color: "#1F0C06", fontFamily: display, fontWeight: 800, fontSize: "clamp(16px, 1.6vw, 20px)", padding: "10px 18px", borderRadius: 999 }}>MD / MS / DNB</span>
             <span className="float" style={{ background: "#14B8A6", color: "#04201C", fontFamily: display, fontWeight: 800, fontSize: "clamp(17px, 1.8vw, 22px)", padding: "10px 22px", borderRadius: 999, animationDelay: "-2s" }}>BDS</span>
             <span className="float2" style={{ background: "#FFFFFF", color: "#0B2E2C", fontFamily: display, fontWeight: 800, fontSize: "clamp(17px, 1.8vw, 22px)", padding: "10px 22px", borderRadius: 999, animationDelay: "-3s" }}>MDS</span>
           </div>
@@ -48,7 +48,7 @@ export function CoursesPage() {
               <span style={{ display: "block", position: "relative", width: "100%", height: "100%", transformStyle: "preserve-3d", transition: "transform .7s cubic-bezier(.2,.7,.2,1)", transform: flipped[c.i] ? "rotateY(180deg)" : "rotateY(0deg)" }}>
                 <span style={{ position: "absolute", inset: 0, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", background: c.bg, borderRadius: 26, padding: 24, display: "flex", flexDirection: "column", overflow: "hidden" }}>
                   <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: 1.5, color: "#0B2E2C", opacity: 0.7 }}>{c.lvl === "UG" ? "UNDERGRADUATE" : "POSTGRADUATE"}</span>
-                  <span style={{ fontFamily: display, fontSize: 56, fontWeight: 800, lineHeight: 1, marginTop: "auto", color: "#0B2E2C" }}>{c.k}</span>
+                  <span style={{ fontFamily: display, fontSize: c.k.length > 10 ? 34 : 56, fontWeight: 800, lineHeight: 1.05, marginTop: "auto", color: "#0B2E2C" }}>{c.k}</span>
                   <span style={{ marginTop: 10, fontSize: 15, fontWeight: 600, color: "#0B2E2C", lineHeight: 1.4 }}>{c.name}</span>
                   <span style={{ marginTop: 16, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <span style={{ background: "rgba(11,46,44,.1)", padding: "6px 12px", borderRadius: 999, fontSize: 13, fontWeight: 700, color: "#0B2E2C" }}>{c.dur}</span>
@@ -80,7 +80,7 @@ export function CoursesPage() {
           <div style={{ flex: "1 1 460px", minWidth: 0, display: "flex", flexDirection: "column", gap: 14 }}>
             {[
               { e: "NEET UG", c: "MBBS · BDS · BAMS · BHMS · BUMS · BVSc" },
-              { e: "NEET PG", c: "MD · MS" },
+              { e: "NEET PG", c: "MD · MS · DNB" },
               { e: "NEET MDS", c: "MDS" },
             ].map((x) => (
               <div key={x.e} className="lift reveal" style={{ background: "#FFFFFF", borderRadius: 22, padding: "20px 22px", display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>

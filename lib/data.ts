@@ -94,8 +94,8 @@ export const services = [
     bg: "#CDEFE4",
   },
   {
-    t: "Students from abroad",
-    d: "For students outside India seeking Indian seats.",
+    t: "Study in abroad",
+    d: "For those students who are looking for MBBS in low budget.",
     pts: ["Eligibility and documents", "Remote counselling calls", "Reporting support"],
     bg: "#FFE3D6",
   },
@@ -109,17 +109,17 @@ export const services = [
 
 export const quotas = [
   { k: "All India Quota", name: "All India Quota (AIQ)", seats: "15% of seats", by: "MCC", who: "Any NEET-qualified candidate in India", note: "Run centrally, so you compete nationally. Good for students open to studying in another state." },
-  { k: "State Quota", name: "State Quota", seats: "85% of seats", by: "State authorities", who: "Eligible domicile students of that state", note: "Usually your strongest chance at a government seat in your home state." },
+  { k: "State Quota", name: "State Quota", seats: "85% of seats", by: "State authorities", who: "Eligible domicile state students and other students too (conditionally)", note: "Based on your rank. Usually your strongest chance at a government seat in your home state." },
   { k: "Deemed", name: "Deemed universities", seats: "University seats", by: "MCC", who: "NEET-qualified candidates", note: "Open to students from any state; fees are higher, so we plan by budget." },
   { k: "Management", name: "Management quota", seats: "Private college seats", by: "Counselling authority", who: "NEET-qualified candidates", note: "Private college seats with higher fees. We shortlist and explain fee and bond terms." },
   { k: "NRI", name: "NRI quota", seats: "Reserved NRI seats", by: "Counselling authority", who: "NRIs, children of NRIs, NRI-sponsored candidates", note: "Needs NRI proof and sponsorship documents. We check eligibility first." },
 ];
 
 export const costs = [
-  { t: "Government colleges", v: "₹20,000 – ₹1.1 lakh", w: "12%" },
-  { t: "Private colleges", v: "₹7.5 lakh – ₹1.2 crore", w: "55%" },
-  { t: "Deemed universities", v: "₹1.5 lakh – ₹1.66 crore", w: "70%" },
-  { t: "NRI quota seats", v: "₹26.1 lakh – ₹16.6 crore", w: "95%" },
+  { t: "Government colleges", v: "₹20,000 – ₹1.5 lakh", w: "10%" },
+  { t: "Private colleges", v: "₹7.5 lakh – ₹30 lakh", w: "40%" },
+  { t: "Deemed universities", v: "₹12 lakh – ₹38 lakh", w: "55%" },
+  { t: "NRI quota seats", v: "₹50 lakh – ₹75 lakh", w: "100%" },
 ];
 
 export const courses = [
@@ -129,14 +129,14 @@ export const courses = [
   { k: "BHMS", lvl: "UG", name: "Bachelor of Homeopathic Medicine and Surgery", dur: "5.5 years", elig: "NEET", about: "The homeopathic system of medicine.", jobs: ["Homeopathic doctor", "Research", "Public health"], bg: "#CDEFE4" },
   { k: "BUMS", lvl: "UG", name: "Bachelor of Unani Medicine and Surgery", dur: "5.5 years", elig: "NEET", about: "Unani principles, diagnosis and treatment.", jobs: ["Unani doctor", "Research", "Academics"], bg: "#FFE3D6" },
   { k: "BVSc", lvl: "UG", name: "Bachelor of Veterinary Science", dur: "5.5 years", elig: "NEET", about: "Animal medicine, surgery and husbandry.", jobs: ["Veterinary doctor", "Livestock officer", "Research"], bg: "#FFEFC2" },
-  { k: "MD / MS", lvl: "PG", name: "Doctor of Medicine / Master of Surgery", dur: "3 years", elig: "NEET PG", about: "MD for non-surgical, MS for surgical specialties.", jobs: ["Specialist", "DM / MCh", "Academics"], bg: "#D9E8FF" },
+  { k: "MD / MS / DNB", lvl: "PG", name: "Doctor of Medicine / Master of Surgery / Diplomate of National Board", dur: "3 years", elig: "NEET PG", about: "MD for non-surgical, MS for surgical specialties, and DNB through National Board hospitals.", jobs: ["Specialist", "DM / MCh", "Academics"], bg: "#D9E8FF" },
   { k: "MDS", lvl: "PG", name: "Master of Dental Surgery", dur: "3 years", elig: "NEET MDS", about: "Dental specialties after BDS.", jobs: ["Specialist practice", "Academics", "Research"], bg: "#EADFFF" },
 ];
 
 export const faqs = [
   { c: 1, q: "What is NEET counselling?", a: "The process that allots medical and dental seats based on NEET scores, preferences and available seats: registration, choice filling, seat allotment and reporting." },
-  { c: 2, q: "What is the difference between AIQ and state quota?", a: "All India Quota is 15% of seats, run by MCC, open to any NEET-qualified candidate. State quota is 85%, run by state authorities, for eligible domicile students." },
+  { c: 2, q: "What is the difference between AIQ and state quota?", a: "MCC runs All India Quota and deemed seats, open to NEET-qualified candidates. State quota is 85% of government and private seats, based on your rank, for eligible domicile state students and other students too (conditionally)." },
   { c: 2, q: "How can I get admission through NRI quota?", a: "You must be an NRI, the child of an NRI, or sponsored by an NRI relative, qualify NEET, and submit NRI documents to colleges offering NRI seats. We guide you through each step." },
   { c: 3, q: "What are your counselling packages for NEET UG & PG 2027?", a: "Basic Data Package ₹4,999; Data + Personalised Counselling Assistance ₹14,999; Government Counselling Package (MCC + domicile state) ₹19,999; Private Counselling Package (MCC Deemed + 2–3 preferred states) ₹29,999. The same pricing applies to NEET UG and NEET PG." },
-  { c: 3, q: "How much does MBBS cost in India?", a: "Approximate annual fees: government colleges ₹20,000–₹1.1 lakh; private ₹7.5 lakh–₹1.2 crore; deemed universities ₹1.5 lakh–₹1.66 crore." },
+  { c: 3, q: "How much does MBBS cost in India?", a: "Approximate annual fees: government colleges ₹20,000–₹1.5 lakh; private ₹7.5 lakh–₹30 lakh; deemed universities ₹12 lakh–₹38 lakh; NRI quota ₹50 lakh–₹75 lakh." },
 ];
