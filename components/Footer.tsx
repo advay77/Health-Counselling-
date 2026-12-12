@@ -50,9 +50,9 @@ export function Footer() {
       <div className="foot-pad" style={{ maxWidth: 1240, margin: "0 auto", padding: 20, borderTop: "1px solid #1D4A45", display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "space-between", fontSize: 13, color: "#86A9A0" }}>
         <span>© 2026 Aatrye Consultancy · aatryecounselling.in</span>
         <span style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-          <a href="/privacy-policy.html" style={{ color: "#86A9A0", textDecoration: "none" }}>Privacy policy</a>
-          <a href="/terms-of-service.html" style={{ color: "#86A9A0", textDecoration: "none" }}>Terms</a>
-          <a href="/payment-terms.html" style={{ color: "#86A9A0", textDecoration: "none" }}>Payment terms</a>
+          <Link href="/privacy-policy" style={{ color: "#86A9A0", textDecoration: "none" }}>Privacy policy</Link>
+          <Link href="/terms-of-service" style={{ color: "#86A9A0", textDecoration: "none" }}>Terms</Link>
+          <Link href="/payment-terms" style={{ color: "#86A9A0", textDecoration: "none" }}>Payment terms</Link>
         </span>
       </div>
     </footer>
