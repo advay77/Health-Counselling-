@@ -37,19 +37,20 @@
 ---
 
 # 1. Clone the repo
-git clone https://github.com/your-username/AATRYE.git
+git clone https://github.com/advay77/Health-Counselling-.git
 
 # 2. Navigate to the directory
-cd AATRYE
+cd Health-Counselling-
 
-# 3. Install frontend dependencies
+# 3. Install dependencies
 npm install
 
-# 4. Start the development server
-npm start
+# 4. Run locally
+npm run dev
 
-# Optional: Start backend
-cd server && npm install && npm run dev
+# 5. Production
+npm run build
+npm start
 
 ## 👨‍⚕️ About Me
 Built by a passionate developer for medical education experts to make students’ journeys smoother.

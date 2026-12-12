@@ -1,0 +1,60 @@
+import Link from "next/link";
+import { display } from "@/lib/data";
+
+const words = ["Dream", "Plan", "Achieve", "MBBS", "BDS", "MD / MS", "Dream", "Plan", "Achieve", "MBBS", "BDS", "MD / MS"];
+
+export function Footer() {
+  return (
+    <footer style={{ background: "#0B2E2C", color: "#B9D6CE", position: "relative", overflow: "hidden" }}>
+      <div style={{ overflow: "hidden", whiteSpace: "nowrap", borderBottom: "1px solid #1D4A45", padding: "18px 0" }}>
+        <div className="tickerr" style={{ display: "inline-flex", gap: 40, fontFamily: display, fontSize: "clamp(34px, 5vw, 64px)", fontWeight: 800, color: "transparent", WebkitTextStroke: "1.5px #2E6B63" }}>
+          {words.map((w, i) => (
+            <span key={i}>
+              {w} <span style={{ color: "#FF6B4A", WebkitTextStroke: "0" }}>✺</span>
+            </span>
+          ))}
+        </div>
+      </div>
+      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "56px 20px 28px", display: "flex", flexWrap: "wrap", gap: 40, justifyContent: "space-between" }}>
+        <div style={{ flex: "1 1 300px", maxWidth: 380 }}>
+          <div style={{ background: "#FFFFFF", borderRadius: 16, padding: "10px 14px", display: "inline-block" }}>
+            <img src="/logo.webp" alt="Aatrye Consultancy" style={{ height: 44, width: "auto", display: "block" }} />
+          </div>
+          <p style={{ margin: "18px 0 22px", fontSize: 15, lineHeight: 1.7 }}>
+            Medical admission counselling for NEET UG &amp; PG: state and all-India quota, NRI and management seats, from Delhi.
+          </p>
+          <Link href="/contact" className="btn shine" style={{ display: "inline-block", background: "#FF6B4A", color: "#1F0C06", textDecoration: "none", fontWeight: 700, padding: "14px 22px", borderRadius: 999 }}>
+            Book a free call <span className="arrow" style={{ display: "inline-block" }}>→</span>
+          </Link>
+        </div>
+        <div style={{ flex: "0 1 160px" }}>
+          <p style={{ margin: "0 0 16px", fontWeight: 700, color: "#FFFFFF" }}>Explore</p>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12, fontSize: 15 }}>
+            <Link href="/" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Home</Link>
+            <Link href="/services" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Services</Link>
+            <Link href="/courses" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Courses</Link>
+            <Link href="/about" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>About</Link>
+            <Link href="/contact" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Contact &amp; FAQ</Link>
+          </div>
+        </div>
+        <div style={{ flex: "1 1 260px" }}>
+          <p style={{ margin: "0 0 16px", fontWeight: 700, color: "#FFFFFF" }}>Reach us</p>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12, fontSize: 15 }}>
+            <span>Delhi, India</span>
+            <span>+91 92112 03953<br />+91 96507 96861</span>
+            <span>consultingaatrye@gmail.com</span>
+            <span>Mon–Sat 9 AM–7 PM · Sun 10 AM–2 PM</span>
+          </div>
+        </div>
+      </div>
+      <div className="foot-pad" style={{ maxWidth: 1240, margin: "0 auto", padding: 20, borderTop: "1px solid #1D4A45", display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "space-between", fontSize: 13, color: "#86A9A0" }}>
+        <span>© 2026 Aatrye Consultancy · aatryecounselling.in</span>
+        <span style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+          <a href="/privacy-policy.html" style={{ color: "#86A9A0", textDecoration: "none" }}>Privacy policy</a>
+          <a href="/terms-of-service.html" style={{ color: "#86A9A0", textDecoration: "none" }}>Terms</a>
+          <a href="/payment-terms.html" style={{ color: "#86A9A0", textDecoration: "none" }}>Payment terms</a>
+        </span>
+      </div>
+    </footer>
+  );
+}

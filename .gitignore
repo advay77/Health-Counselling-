@@ -20,3 +20,9 @@ Thumbs.db
 # Logs
 logs
 *.log
+
+.next/
+.tmp/
+.npm-cache/
+_ref/
+
