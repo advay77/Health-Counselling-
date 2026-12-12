@@ -133,10 +133,3 @@ export const courses = [
   { k: "MDS", lvl: "PG", name: "Master of Dental Surgery", dur: "3 years", elig: "NEET MDS", about: "Dental specialties after BDS.", jobs: ["Specialist practice", "Academics", "Research"], bg: "#EADFFF" },
 ];
 
-export const faqs = [
-  { c: 1, q: "What is NEET counselling?", a: "The process that allots medical and dental seats based on NEET scores, preferences and available seats: registration, choice filling, seat allotment and reporting." },
-  { c: 2, q: "What is the difference between AIQ and state quota?", a: "MCC runs All India Quota and deemed seats, open to NEET-qualified candidates. State quota is 85% of government and private seats, based on your rank, for eligible domicile state students and other students too (conditionally)." },
-  { c: 2, q: "How can I get admission through NRI quota?", a: "You must be an NRI, the child of an NRI, or sponsored by an NRI relative, qualify NEET, and submit NRI documents to colleges offering NRI seats. We guide you through each step." },
-  { c: 3, q: "What are your counselling packages for NEET UG & PG 2027?", a: "Basic Data Package ₹4,999; Data + Personalised Counselling Assistance ₹14,999; Government Counselling Package (MCC + domicile state) ₹19,999; Private Counselling Package (MCC Deemed + 2–3 preferred states) ₹29,999. The same pricing applies to NEET UG and NEET PG." },
-  { c: 3, q: "How much does MBBS cost in India?", a: "Approximate annual fees: government colleges ₹20,000–₹1.5 lakh; private ₹7.5 lakh–₹30 lakh; deemed universities ₹12 lakh–₹38 lakh; NRI quota ₹50 lakh–₹75 lakh." },
-];

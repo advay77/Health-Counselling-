@@ -1,11 +1,75 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { display, faqs } from "@/lib/data";
+import { display } from "@/lib/data";
+import { faqCategories, faqs, type FaqBlock } from "@/lib/faqs";
 import { ChatIcon, MailIcon, PhoneIcon } from "./Icons";
 
-const cats = ["All", "General", "Quotas", "Fees"];
 const field: CSSProperties = { font: "inherit", padding: 14, borderRadius: 14, border: "1.5px solid rgba(255,255,255,.2)", background: "rgba(255,255,255,.08)", color: "#FFFFFF" };
+
+function Checklist({ items }: { items: string[] }) {
+  const [done, setDone] = useState<boolean[]>(() => items.map(() => false));
+  const count = done.filter(Boolean).length;
+  return (
+    <div style={{ background: "#FFFFFF", border: "1px solid #E3EEEA", borderRadius: 16, padding: 16 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 12 }}>
+        <span style={{ fontWeight: 700, color: "#0B2E2C" }}>{count} of {items.length} prepared</span>
+        <button type="button" onClick={() => setDone(items.map(() => false))} style={{ background: "none", border: "none", color: "#0D9488", fontWeight: 700, cursor: "pointer" }}>Reset</button>
+      </div>
+      <div style={{ display: "grid", gap: 8 }}>
+        {items.map((item, i) => (
+          <label key={item} style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14, lineHeight: 1.5, color: done[i] ? "#6B7F7B" : "#0B2E2C", cursor: "pointer" }}>
+            <input type="checkbox" checked={done[i]} onChange={() => setDone((prev) => prev.map((v, n) => (n === i ? !v : v)))} style={{ marginTop: 3 }} />
+            <span style={{ textDecoration: done[i] ? "line-through" : "none" }}>{item}</span>
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function FaqAnswer({ blocks }: { blocks: FaqBlock[] }) {
+  return (
+    <div className="rise" style={{ padding: "0 22px 22px", display: "grid", gap: 12 }}>
+      {blocks.map((block, i) => {
+        if (block.type === "p") return <p key={i} style={{ margin: 0, fontSize: 15, lineHeight: 1.7, color: "#40524F" }}>{block.text}</p>;
+        if (block.type === "note") return <p key={i} style={{ margin: 0, padding: "12px 14px", background: "#FFF4F0", borderLeft: "3px solid #FF6B4A", borderRadius: 12, fontSize: 15, lineHeight: 1.65, color: "#1F0C06" }}>{block.text}</p>;
+        if (block.type === "ul" || block.type === "ol") {
+          const Tag = block.type === "ol" ? "ol" : "ul";
+          return (
+            <Tag key={i} style={{ margin: 0, paddingLeft: 22, display: "grid", gap: 8, fontSize: 15, lineHeight: 1.65, color: "#40524F" }}>
+              {block.items.map((item) => <li key={item}>{item}</li>)}
+            </Tag>
+          );
+        }
+        if (block.type === "checklist") return <Checklist key={i} items={block.items} />;
+        if (block.type !== "table") return null;
+        return (
+          <div key={i} style={{ overflowX: "auto", borderRadius: 14, border: "1px solid #E3EEEA" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14, minWidth: 420 }}>
+              <thead>
+                <tr>
+                  {block.headers.map((header) => (
+                    <th key={header || "blank"} style={{ textAlign: "left", padding: "10px 12px", background: "#0B2E2C", color: "#FFFFFF", fontWeight: 700 }}>{header}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {block.rows.map((row, r) => (
+                  <tr key={r}>
+                    {row.map((cell, c) => (
+                      <td key={c} style={{ padding: "10px 12px", borderTop: "1px solid #E3EEEA", verticalAlign: "top", color: "#0B2E2C", lineHeight: 1.5, background: "#FFFFFF" }}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 export function ContactPage() {
   const [step, setStep] = useState(1);
@@ -142,7 +206,7 @@ export function ContactPage() {
         <div style={{ maxWidth: 900, margin: "0 auto", padding: "clamp(72px, 8vw, 112px) 20px" }}>
           <h2 className="reveal" style={{ margin: "0 0 20px", fontFamily: display, fontSize: "clamp(32px, 3.6vw, 52px)", lineHeight: 1.05, fontWeight: 800, textAlign: "center" }}>Questions parents ask</h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center", marginBottom: 28 }}>
-            {cats.map((k, i) => (
+            {faqCategories.map((k, i) => (
               <button key={k} type="button" onClick={() => { setCat(i); setFaq(-1); }} style={{ fontWeight: i === cat ? 700 : 600, fontSize: 14, padding: "10px 18px", borderRadius: 999, cursor: "pointer", border: i === cat ? "none" : "1.5px solid #E3EEEA", background: i === cat ? "#0B2E2C" : "#FFFFFF", color: i === cat ? "#FFFFFF" : "#40524F" }}>{k}</button>
             ))}
           </div>
@@ -155,7 +219,7 @@ export function ContactPage() {
                     {f.q}
                     <span style={{ width: 34, height: 34, flex: "none", borderRadius: "50%", background: "#FF6B4A", color: "#1F0C06", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, transition: "transform .35s", transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}>+</span>
                   </button>
-                  {isOpen && <p className="rise" style={{ margin: 0, padding: "0 22px 22px", fontSize: 15, lineHeight: 1.7, color: "#40524F" }}>{f.a}</p>}
+                  {isOpen && <FaqAnswer blocks={f.blocks} />}
                 </div>
               );
             })}
