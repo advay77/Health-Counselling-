@@ -15,7 +15,7 @@ export function Footer() {
           ))}
         </div>
       </div>
-      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "56px 20px 28px", display: "flex", flexWrap: "wrap", gap: 40, justifyContent: "space-between" }}>
+      <div style={{ maxWidth: 1240, margin: "0 auto", padding: "64px 24px 40px", display: "flex", flexWrap: "wrap", gap: "48px 64px", justifyContent: "space-between" }}>
         <div style={{ flex: "1 1 300px", maxWidth: 380 }}>
           <div style={{ background: "#FFFFFF", borderRadius: 16, padding: "10px 14px", display: "inline-block" }}>
             <img src="/logo.webp" alt="Aatrye Consultancy" style={{ height: 44, width: "auto", display: "block" }} />
@@ -39,17 +39,29 @@ export function Footer() {
         </div>
         <div style={{ flex: "1 1 260px" }}>
           <p style={{ margin: "0 0 16px", fontWeight: 700, color: "#FFFFFF" }}>Reach us</p>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12, fontSize: 15 }}>
-            <span>Delhi, India</span>
-            <span>+91 92112 03953<br />+91 96507 96861</span>
-            <span>consultingaatrye@gmail.com</span>
-            <span>Mon–Sat 9 AM–7 PM · Sun 10 AM–2 PM</span>
+          <div style={{ display: "flex", flexDirection: "column", gap: 18, fontSize: 15, lineHeight: 1.6 }}>
+            <span>
+              <span style={{ display: "block", marginBottom: 4, fontSize: 12, fontWeight: 700, letterSpacing: 0.4, color: "#FFFFFF" }}>Address</span>
+              Delhi, India
+            </span>
+            <span>
+              <span style={{ display: "block", marginBottom: 4, fontSize: 12, fontWeight: 700, letterSpacing: 0.4, color: "#FFFFFF" }}>Phone</span>
+              +91 92112 03953<br />+91 96507 96861
+            </span>
+            <span>
+              <span style={{ display: "block", marginBottom: 4, fontSize: 12, fontWeight: 700, letterSpacing: 0.4, color: "#FFFFFF" }}>Email</span>
+              consultingaatrye@gmail.com
+            </span>
+            <span>
+              <span style={{ display: "block", marginBottom: 4, fontSize: 12, fontWeight: 700, letterSpacing: 0.4, color: "#FFFFFF" }}>Hours</span>
+              Mon–Sat 9 AM–7 PM<br />Sun 10 AM–2 PM
+            </span>
           </div>
         </div>
       </div>
-      <div className="foot-pad" style={{ maxWidth: 1240, margin: "0 auto", padding: 20, borderTop: "1px solid #1D4A45", display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "space-between", fontSize: 13, color: "#86A9A0" }}>
-        <span>© 2026 Aatrye Consultancy · aatryecounselling.in</span>
-        <span style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+      <div className="foot-pad" style={{ maxWidth: 1240, margin: "0 auto", padding: "22px 108px 28px 24px", borderTop: "1px solid #1D4A45", display: "flex", flexWrap: "wrap", gap: "14px 28px", justifyContent: "space-between", alignItems: "center", fontSize: 13, color: "#86A9A0" }}>
+        <span style={{ flex: "1 1 240px", lineHeight: 1.55 }}>© 2026 Aatrye Consultancy · aatryecounselling.in</span>
+        <span style={{ display: "flex", gap: 22, flexWrap: "wrap" }}>
           <Link href="/privacy-policy" style={{ color: "#86A9A0", textDecoration: "none" }}>Privacy policy</Link>
           <Link href="/terms-of-service" style={{ color: "#86A9A0", textDecoration: "none" }}>Terms</Link>
           <Link href="/payment-terms" style={{ color: "#86A9A0", textDecoration: "none" }}>Payment terms</Link>
