@@ -3,7 +3,7 @@ import { LegalDocument } from "@/components/LegalDocument";
 import { PageShell } from "@/components/PageShell";
 import { privacyPolicy } from "@/lib/legal";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy-policy/" } };
 
 export default function Page() {
   return (

@@ -3,7 +3,7 @@ import { LegalDocument } from "@/components/LegalDocument";
 import { PageShell } from "@/components/PageShell";
 import { continuationPolicy, paymentPolicy } from "@/lib/legal";
 
-export const metadata: Metadata = { title: "Payment, Cancellation & Refund Policy" };
+export const metadata: Metadata = { title: "Payment, Cancellation & Refund Policy", alternates: { canonical: "/payment-terms/" } };
 
 export default function Page() {
   return (
