@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import { display } from "@/lib/data";
 import { faqCategories, faqs, type FaqBlock } from "@/lib/faqs";
 import { ChatIcon, MailIcon, PhoneIcon } from "./Icons";
@@ -75,7 +75,52 @@ export function ContactPage() {
   const [step, setStep] = useState(1);
   const [cat, setCat] = useState(0);
   const [faq, setFaq] = useState(0);
+  const [who, setWho] = useState("");
+  const [exam, setExam] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [rank, setRank] = useState("");
+  const [sending, setSending] = useState(false);
+  const [formError, setFormError] = useState("");
   const list = faqs.map((f, i) => ({ ...f, i })).filter((f) => cat === 0 || f.c === cat);
+
+  async function sendEnquiry(e: FormEvent) {
+    e.preventDefault();
+    const cleanName = name.trim();
+    const cleanPhone = phone.trim();
+    if (!cleanName || cleanPhone.replace(/\D/g, "").length < 10) {
+      setFormError("Please enter your name and a 10-digit mobile number.");
+      return;
+    }
+    setSending(true);
+    setFormError("");
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/aatryeconsulting@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `New enquiry from ${cleanName}`,
+          _template: "table",
+          _captcha: "false",
+          name: cleanName,
+          phone: cleanPhone,
+          who: who || "Not selected",
+          counselling: exam || "Not selected",
+          neet_rank_or_score: rank.trim() || "Not shared",
+          message: `Who: ${who || "Not selected"}\nCounselling: ${exam || "Not selected"}\nName: ${cleanName}\nPhone: ${cleanPhone}\nNEET rank or score: ${rank.trim() || "Not shared"}`,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || data?.success === false || data?.success === "false") {
+        throw new Error("send failed");
+      }
+      setStep(4);
+    } catch {
+      setFormError("Could not send the enquiry. Please call or WhatsApp +91 92112 03953.");
+    } finally {
+      setSending(false);
+    }
+  }
 
   return (
     <>
@@ -133,7 +178,7 @@ export function ContactPage() {
                     { k: "Student", d: "I am preparing or have my result" },
                     { k: "Parent", d: "I am asking for my child" },
                   ].map((w) => (
-                    <button key={w.k} type="button" onClick={() => setStep(2)} className="lift" style={{ textAlign: "left", cursor: "pointer", background: "rgba(255,255,255,.06)", border: "1.5px solid rgba(255,255,255,.18)", borderRadius: 20, padding: 20, color: "#FFFFFF" }}>
+                    <button key={w.k} type="button" onClick={() => { setWho(w.k); setStep(2); }} className="lift" style={{ textAlign: "left", cursor: "pointer", background: who === w.k ? "rgba(20,184,166,.22)" : "rgba(255,255,255,.06)", border: "1.5px solid rgba(255,255,255,.18)", borderRadius: 20, padding: 20, color: "#FFFFFF" }}>
                       <span style={{ display: "block", fontFamily: display, fontSize: 22, fontWeight: 800 }}>{w.k}</span>
                       <span style={{ display: "block", marginTop: 4, fontSize: 14, color: "#B9D6CE" }}>{w.d}</span>
                     </button>
@@ -147,7 +192,7 @@ export function ContactPage() {
                 <h2 style={{ margin: "0 0 18px", fontFamily: display, fontSize: "clamp(26px, 2.6vw, 36px)", fontWeight: 800 }}>Which counselling?</h2>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 150px), 1fr))", gap: 12 }}>
                   {["NEET UG", "NEET PG", "NEET MDS", "Not sure yet"].map((k) => (
-                    <button key={k} type="button" onClick={() => setStep(3)} className="lift" style={{ cursor: "pointer", background: "rgba(255,255,255,.06)", border: "1.5px solid rgba(255,255,255,.18)", borderRadius: 18, padding: 18, color: "#FFFFFF", fontWeight: 700, fontSize: 16 }}>{k}</button>
+                    <button key={k} type="button" onClick={() => { setExam(k); setStep(3); }} className="lift" style={{ cursor: "pointer", background: exam === k ? "rgba(20,184,166,.22)" : "rgba(255,255,255,.06)", border: "1.5px solid rgba(255,255,255,.18)", borderRadius: 18, padding: 18, color: "#FFFFFF", fontWeight: 700, fontSize: 16 }}>{k}</button>
                   ))}
                 </div>
                 <button type="button" onClick={() => setStep(1)} style={{ marginTop: 18, background: "none", border: "none", color: "#86A9A0", cursor: "pointer", fontWeight: 600 }}>← Back</button>
@@ -155,14 +200,15 @@ export function ContactPage() {
             )}
 
             {step === 3 && (
-              <form className="rise" onSubmit={(e) => { e.preventDefault(); setStep(4); }} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: 14 }}>
+              <form className="rise" onSubmit={sendEnquiry} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: 14 }}>
                 <h2 style={{ gridColumn: "1 / -1", margin: "0 0 4px", fontFamily: display, fontSize: "clamp(26px, 2.6vw, 36px)", fontWeight: 800 }}>Where can we reach you?</h2>
-                <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600, color: "#D7F0E8" }}>Full name<input type="text" style={field} /></label>
-                <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600, color: "#D7F0E8" }}>Phone<input type="tel" placeholder="10-digit mobile" style={field} /></label>
-                <label style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600, color: "#D7F0E8" }}>NEET rank or score (optional)<input type="text" style={field} /></label>
+                <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600, color: "#D7F0E8" }}>Full name<input required value={name} onChange={(e) => setName(e.target.value)} type="text" style={field} /></label>
+                <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600, color: "#D7F0E8" }}>Phone<input required value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" placeholder="10-digit mobile" style={field} /></label>
+                <label style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600, color: "#D7F0E8" }}>NEET rank or score (optional)<input value={rank} onChange={(e) => setRank(e.target.value)} type="text" style={field} /></label>
+                {formError ? <p style={{ gridColumn: "1 / -1", margin: 0, color: "#FFC94D", fontSize: 14 }}>{formError}</p> : null}
                 <div style={{ gridColumn: "1 / -1", display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "space-between" }}>
                   <button type="button" onClick={() => setStep(2)} style={{ background: "none", border: "none", color: "#86A9A0", cursor: "pointer", fontWeight: 600 }}>← Back</button>
-                  <button type="submit" className="btn shine" style={{ fontWeight: 700, background: "#FF6B4A", color: "#1F0C06", border: "none", borderRadius: 999, padding: "15px 26px", cursor: "pointer" }}>Request a call back →</button>
+                  <button type="submit" disabled={sending} className="btn shine" style={{ fontWeight: 700, background: "#FF6B4A", color: "#1F0C06", border: "none", borderRadius: 999, padding: "15px 26px", cursor: sending ? "wait" : "pointer", opacity: sending ? 0.7 : 1 }}>{sending ? "Sending…" : "Request a call back →"}</button>
                 </div>
               </form>
             )}
@@ -179,7 +225,7 @@ export function ContactPage() {
                 </div>
                 <h2 style={{ margin: "0 0 8px", fontFamily: display, fontSize: 32, fontWeight: 800 }}>Request received</h2>
                 <p style={{ margin: "0 0 20px", color: "#B9D6CE" }}>A counsellor will call you back during working hours.</p>
-                <button type="button" onClick={() => setStep(1)} style={{ background: "none", border: "1.5px solid rgba(255,255,255,.3)", color: "#FFFFFF", borderRadius: 999, padding: "12px 20px", cursor: "pointer", fontWeight: 600 }}>Start again</button>
+                <button type="button" onClick={() => { setStep(1); setWho(""); setExam(""); setName(""); setPhone(""); setRank(""); setFormError(""); }} style={{ background: "none", border: "1.5px solid rgba(255,255,255,.3)", color: "#FFFFFF", borderRadius: 999, padding: "12px 20px", cursor: "pointer", fontWeight: 600 }}>Start again</button>
               </div>
             )}
           </div>
