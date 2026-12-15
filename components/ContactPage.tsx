@@ -8,6 +8,18 @@ import { ChatIcon, MailIcon, PhoneIcon } from "./Icons";
 // Web3Forms delivers each enquiry to aatryeconsulting@gmail.com. The access key is public by design.
 const ENQUIRY_ENDPOINT = "https://api.web3forms.com/submit";
 const WEB3FORMS_KEY = "0b85f4ef-e78b-4b24-a65d-e75441fda6aa";
+// Google Apps Script web app that adds each enquiry as a row in the leads sheet.
+// Setup: integrations/README.md. Leave empty to send email only.
+const SHEET_ENDPOINT = "";
+
+function saveToSheet(payload: Record<string, string>) {
+  if (!SHEET_ENDPOINT) return Promise.resolve();
+  // Apps Script does not send CORS headers, so this is fire-and-forget. text/plain avoids a preflight.
+  return fetch(SHEET_ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).then(
+    () => undefined,
+    () => undefined,
+  );
+}
 
 const STATES = [
   "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand",
@@ -164,6 +176,7 @@ export function ContactPage() {
     setWaLink(`https://wa.me/919211203953?text=${encodeURIComponent(text)}`);
     setFormError("");
     setSending(true);
+    const sheetSaved = saveToSheet({ ...details, botcheck: honeypot });
     try {
       const res = await fetch(ENQUIRY_ENDPOINT, {
         method: "POST",
@@ -183,6 +196,7 @@ export function ContactPage() {
     } catch {
       setFormError("We couldn't send your enquiry right now. Please try again, or send it to us on WhatsApp.");
     } finally {
+      await sheetSaved;
       setSending(false);
     }
   }

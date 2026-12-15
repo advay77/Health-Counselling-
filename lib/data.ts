@@ -139,16 +139,3 @@ export const courses = [
 ];
 
 
-// Real feedback from students or parents, shared with their permission.
-// The "Students we've guided" section on the home page stays hidden while this list is empty.
-export type Testimonial = { quote: string; name: string; detail: string };
-export const testimonials: Testimonial[] = [];
-
-// Layout-testing samples. Shown only by `npm run dev`, each marked "Sample"; production builds never include them.
-// Replace with real entries in `testimonials` above before going live.
-export const sampleTestimonials: Testimonial[] = [
-  { quote: "Choice filling was confusing for us. They made a clear list for every round and called before each deadline.", name: "Sample student", detail: "MBBS · State quota" },
-  { quote: "As parents we had many questions about fees and bonds. We got straight answers every time we called.", name: "Sample parent", detail: "BDS · Deemed university" },
-  { quote: "My first round seat was far from home. They helped me plan the upgrade and I got a better college in round 2.", name: "Sample student", detail: "MBBS · All India quota" },
-  { quote: "Document checklist helped a lot on reporting day. Nothing was missing.", name: "Sample student", detail: "BAMS · State quota" },
-];
