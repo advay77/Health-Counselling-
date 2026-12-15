@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { display } from "@/lib/data";
 import { ChatIcon } from "./Icons";
-import { Packages } from "./Packages";
+import { HomePackages } from "./HomePackages";
 
 const pains = ["Choice filling mistakes", "Missed round deadlines", "Cut-off confusion", "Document chaos", "Fee & bond surprises"];
 const msgs = [
@@ -267,7 +267,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <Packages />
+      <HomePackages />
 
       <section style={{ background: "#FFFFFF", padding: "clamp(64px, 7vw, 96px) 0", overflow: "hidden" }}>
         <h2 className="reveal" style={{ margin: "0 20px 36px", fontFamily: display, fontSize: "clamp(30px, 3.4vw, 48px)", fontWeight: 800, textAlign: "center" }}>Students we&apos;ve guided</h2>
