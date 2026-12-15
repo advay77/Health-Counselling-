@@ -54,8 +54,8 @@ export function HomePage() {
   const stats = [
     { v: `${Math.round(15 * e)}%`, l: "seats via All India Quota" },
     { v: `${Math.round(85 * e)}%`, l: "seats via State Quota" },
-    { v: String(Math.round(8 * e)), l: "UG & PG courses we guide" },
-    { v: "[X]+", l: "students placed" },
+    { v: String(Math.round(9 * e)), l: "UG & PG courses we guide" },
+    { v: `${Math.round(500 * e)}+`, l: "students placed" },
   ];
 
   return (

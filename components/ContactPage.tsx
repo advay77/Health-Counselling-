@@ -5,6 +5,9 @@ import { display } from "@/lib/data";
 import { faqCategories, faqs, type FaqBlock } from "@/lib/faqs";
 import { ChatIcon, MailIcon, PhoneIcon } from "./Icons";
 
+const ENQUIRY_EMAIL = "aatryeconsulting@gmail.com";
+const ENQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${ENQUIRY_EMAIL}`;
+
 const field: CSSProperties = { font: "inherit", padding: 14, borderRadius: 14, border: "1.5px solid rgba(255,255,255,.2)", background: "rgba(255,255,255,.08)", color: "#FFFFFF" };
 
 function Checklist({ items }: { items: string[] }) {
@@ -82,29 +85,48 @@ export function ContactPage() {
   const [rank, setRank] = useState("");
   const [formError, setFormError] = useState("");
   const [waLink, setWaLink] = useState("");
+  const [sending, setSending] = useState(false);
   const list = faqs.map((f, i) => ({ ...f, i })).filter((f) => cat === 0 || f.c === cat);
 
-  function sendEnquiry(e: FormEvent) {
+  async function sendEnquiry(e: FormEvent) {
     e.preventDefault();
+    if (sending) return;
     const cleanName = name.trim();
     const cleanPhone = phone.trim();
     if (!cleanName || cleanPhone.replace(/\D/g, "").length < 10) {
       setFormError("Please enter your name and a 10-digit mobile number.");
       return;
     }
-    const text = [
-      "New website enquiry",
-      `Who: ${who || "Not selected"}`,
-      `Counselling: ${exam || "Not selected"}`,
-      `Name: ${cleanName}`,
-      `Phone: ${cleanPhone}`,
-      `NEET rank or score: ${rank.trim() || "Not shared"}`,
-    ].join("\n");
-    const url = `https://wa.me/919211203953?text=${encodeURIComponent(text)}`;
+    const details = {
+      Who: who || "Not selected",
+      Counselling: exam || "Not selected",
+      Name: cleanName,
+      Phone: cleanPhone,
+      "NEET rank or score": rank.trim() || "Not shared",
+    };
+    const text = ["New website enquiry", ...Object.entries(details).map(([k, v]) => `${k}: ${v}`)].join("\n");
+    setWaLink(`https://wa.me/919211203953?text=${encodeURIComponent(text)}`);
     setFormError("");
-    setWaLink(url);
-    setStep(4);
-    window.open(url, "_blank", "noopener,noreferrer");
+    setSending(true);
+    try {
+      const res = await fetch(ENQUIRY_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `New website enquiry from ${cleanName}`,
+          _template: "table",
+          _captcha: "false",
+          ...details,
+        }),
+      });
+      const data = (await res.json().catch(() => null)) as { success?: string | boolean; message?: string } | null;
+      if (!res.ok || String(data?.success) !== "true") throw new Error(data?.message || `HTTP ${res.status}`);
+      setStep(4);
+    } catch {
+      setFormError("We couldn't send your enquiry right now. Please try again, or send it to us on WhatsApp.");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -190,10 +212,15 @@ export function ContactPage() {
                 <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600, color: "#D7F0E8" }}>Full name<input required value={name} onChange={(e) => setName(e.target.value)} type="text" style={field} /></label>
                 <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600, color: "#D7F0E8" }}>Phone<input required value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" placeholder="10-digit mobile" style={field} /></label>
                 <label style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600, color: "#D7F0E8" }}>NEET rank or score (optional)<input value={rank} onChange={(e) => setRank(e.target.value)} type="text" style={field} /></label>
-                {formError ? <p style={{ gridColumn: "1 / -1", margin: 0, color: "#FFC94D", fontSize: 14 }}>{formError}</p> : null}
+                {formError ? (
+                  <p role="alert" style={{ gridColumn: "1 / -1", margin: 0, color: "#FFC94D", fontSize: 14 }}>
+                    {formError}
+                    {waLink ? <> <a href={waLink} target="_blank" rel="noopener noreferrer" style={{ color: "#FFFFFF", fontWeight: 700 }}>Open WhatsApp</a></> : null}
+                  </p>
+                ) : null}
                 <div style={{ gridColumn: "1 / -1", display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "space-between" }}>
                   <button type="button" onClick={() => setStep(2)} style={{ background: "none", border: "none", color: "#86A9A0", cursor: "pointer", fontWeight: 600 }}>← Back</button>
-                  <button type="submit" className="btn shine" style={{ fontWeight: 700, background: "#FF6B4A", color: "#1F0C06", border: "none", borderRadius: 999, padding: "15px 26px", cursor: "pointer" }}>Send on WhatsApp →</button>
+                  <button type="submit" disabled={sending} className="btn shine" style={{ fontWeight: 700, background: "#FF6B4A", color: "#1F0C06", border: "none", borderRadius: 999, padding: "15px 26px", cursor: sending ? "wait" : "pointer", opacity: sending ? 0.7 : 1 }}>{sending ? "Sending…" : "Send enquiry →"}</button>
                 </div>
               </form>
             )}
@@ -208,10 +235,10 @@ export function ContactPage() {
                     </svg>
                   </span>
                 </div>
-                <h2 style={{ margin: "0 0 8px", fontFamily: display, fontSize: 32, fontWeight: 800 }}>WhatsApp is ready</h2>
-                <p style={{ margin: "0 0 20px", color: "#B9D6CE" }}>Your details are filled in. Tap Send in WhatsApp so the counsellor receives them.</p>
+                <h2 style={{ margin: "0 0 8px", fontFamily: display, fontSize: 32, fontWeight: 800 }}>Enquiry received</h2>
+                <p style={{ margin: "0 0 20px", color: "#B9D6CE" }}>Thank you. A counsellor will call you back soon. Want a faster reply? Message us on WhatsApp too.</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
-                  <a href={waLink} target="_blank" rel="noopener noreferrer" className="btn shine" style={{ fontWeight: 700, background: "#25D366", color: "#04201C", borderRadius: 999, padding: "15px 26px", textDecoration: "none" }}>Open WhatsApp</a>
+                  <a href={waLink} target="_blank" rel="noopener noreferrer" className="btn shine" style={{ fontWeight: 700, background: "#25D366", color: "#04201C", borderRadius: 999, padding: "15px 26px", textDecoration: "none" }}>Chat on WhatsApp</a>
                   <button type="button" onClick={() => { setStep(1); setWho(""); setExam(""); setName(""); setPhone(""); setRank(""); setFormError(""); setWaLink(""); }} style={{ background: "none", border: "1.5px solid rgba(255,255,255,.3)", color: "#FFFFFF", borderRadius: 999, padding: "12px 20px", cursor: "pointer", fontWeight: 600 }}>Start again</button>
                 </div>
               </div>
