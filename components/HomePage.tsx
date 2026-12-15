@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { display, testimonials } from "@/lib/data";
+import { display, sampleTestimonials, testimonials as realTestimonials } from "@/lib/data";
+
+const isSample = realTestimonials.length === 0 && process.env.NODE_ENV === "development";
+const testimonials = isSample ? sampleTestimonials : realTestimonials;
 import { ChatIcon } from "./Icons";
 import { HomePackages } from "./HomePackages";
 import { DocumentChecklist } from "./DocumentChecklist";
@@ -279,7 +282,7 @@ export function HomePage() {
             <div className="ticker" style={{ display: "inline-flex", gap: 20, padding: "10px 0" }}>
               {[...testimonials, ...testimonials].map((t, i) => (
                 <div key={i} className="lift" aria-hidden={i >= testimonials.length} style={{ width: 320, flex: "none", background: "#FBF8F3", border: "1px solid #E3EEEA", borderRadius: 22, padding: 24, whiteSpace: "normal" }}>
-                  <p style={{ margin: 0, fontFamily: display, color: "#FF6B4A", fontSize: 48, lineHeight: 0.6 }}>&ldquo;</p>
+                  <p style={{ margin: 0, fontFamily: display, color: "#FF6B4A", fontSize: 48, lineHeight: 0.6 }}>&ldquo;{isSample ? <span style={{ float: "right", fontFamily: "inherit", fontSize: 11, lineHeight: 1, fontWeight: 700, letterSpacing: 1, textTransform: "uppercase", color: "#1F0C06", background: "#FFC94D", borderRadius: 999, padding: "5px 9px" }}>Sample</span> : null}</p>
                   <p style={{ margin: "10px 0 18px", fontSize: 15, lineHeight: 1.6, color: "#40524F" }}>{t.quote}</p>
                   <p style={{ margin: 0, fontWeight: 700 }}>{t.name}</p>
                   <p style={{ margin: "2px 0 0", fontSize: 13, color: "#6B7F7B" }}>{t.detail}</p>
