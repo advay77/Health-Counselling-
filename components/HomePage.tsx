@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { display } from "@/lib/data";
+import { display, testimonials } from "@/lib/data";
 import { ChatIcon } from "./Icons";
 import { HomePackages } from "./HomePackages";
+import { DocumentChecklist } from "./DocumentChecklist";
 
 const pains = ["Choice filling mistakes", "Missed round deadlines", "Cut-off confusion", "Document chaos", "Fee & bond surprises"];
 const msgs = [
@@ -28,7 +29,7 @@ const journey = [
   { n: 3, t: "Fill choices smartly", s: "A plan for each round, upgrades too." },
   { n: 4, t: "Report and join", s: "Documents ready, seat secured." },
 ];
-const quotes = ["[College, course · year]", "[College, course · year]", "[College, course · year]", "[College, course · year]"];
+
 
 export function HomePage() {
   const [tickN, setTickN] = useState(0);
@@ -269,21 +270,25 @@ export function HomePage() {
 
       <HomePackages />
 
-      <section style={{ background: "#FFFFFF", padding: "clamp(64px, 7vw, 96px) 0", overflow: "hidden" }}>
-        <h2 className="reveal" style={{ margin: "0 20px 36px", fontFamily: display, fontSize: "clamp(30px, 3.4vw, 48px)", fontWeight: 800, textAlign: "center" }}>Students we&apos;ve guided</h2>
-        <div style={{ overflow: "hidden" }}>
-          <div className="ticker" style={{ display: "inline-flex", gap: 20, padding: "10px 0" }}>
-            {[...quotes, ...quotes].map((q, i) => (
-              <div key={i} className="lift" style={{ width: 320, flex: "none", background: "#FBF8F3", border: "1px solid #E3EEEA", borderRadius: 22, padding: 24, whiteSpace: "normal" }}>
-                <p style={{ margin: 0, fontFamily: display, color: "#FF6B4A", fontSize: 48, lineHeight: 0.6 }}>&ldquo;</p>
-                <p style={{ margin: "10px 0 18px", fontSize: 15, lineHeight: 1.6, color: "#40524F" }}>[Student testimonial — their words about the counselling]</p>
-                <p style={{ margin: 0, fontWeight: 700 }}>[Student name]</p>
-                <p style={{ margin: "2px 0 0", fontSize: 13, color: "#6B7F7B" }}>{q}</p>
-              </div>
-            ))}
+      <DocumentChecklist />
+
+      {testimonials.length > 0 ? (
+        <section style={{ background: "#FFFFFF", padding: "clamp(64px, 7vw, 96px) 0", overflow: "hidden" }}>
+          <h2 className="reveal" style={{ margin: "0 20px 36px", fontFamily: display, fontSize: "clamp(30px, 3.4vw, 48px)", fontWeight: 800, textAlign: "center" }}>Students we&apos;ve guided</h2>
+          <div style={{ overflow: "hidden" }}>
+            <div className="ticker" style={{ display: "inline-flex", gap: 20, padding: "10px 0" }}>
+              {[...testimonials, ...testimonials].map((t, i) => (
+                <div key={i} className="lift" aria-hidden={i >= testimonials.length} style={{ width: 320, flex: "none", background: "#FBF8F3", border: "1px solid #E3EEEA", borderRadius: 22, padding: 24, whiteSpace: "normal" }}>
+                  <p style={{ margin: 0, fontFamily: display, color: "#FF6B4A", fontSize: 48, lineHeight: 0.6 }}>&ldquo;</p>
+                  <p style={{ margin: "10px 0 18px", fontSize: 15, lineHeight: 1.6, color: "#40524F" }}>{t.quote}</p>
+                  <p style={{ margin: 0, fontWeight: 700 }}>{t.name}</p>
+                  <p style={{ margin: "2px 0 0", fontSize: 13, color: "#6B7F7B" }}>{t.detail}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       <section style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(56px, 6vw, 96px) 20px" }}>
         <div className="reveal-pop" style={{ position: "relative", overflow: "hidden", background: "#FF6B4A", borderRadius: 36, padding: "clamp(32px, 5vw, 72px)", display: "flex", flexWrap: "wrap", gap: 28, alignItems: "center", justifyContent: "space-between" }}>

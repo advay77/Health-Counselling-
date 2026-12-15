@@ -19,6 +19,6 @@ img { max-width: 100%; }
 a { -webkit-tap-highlight-color: transparent; }
 
 /* Home page package images: side by side at equal height, stacked on small screens. */
-.pkg-showcase { display: grid; grid-template-columns: 0.8fr 0.889fr; gap: clamp(16px, 2vw, 28px); align-items: start; }
+.pkg-showcase { display: grid; grid-template-columns: 0.889fr 0.8fr; gap: clamp(16px, 2vw, 28px); align-items: start; }
 .pkg-showcase img { width: 100%; height: auto; display: block; border-radius: 28px; box-shadow: 0 18px 48px rgba(11, 46, 44, .14); }
 @media (max-width: 760px) { .pkg-showcase { grid-template-columns: 1fr; } }

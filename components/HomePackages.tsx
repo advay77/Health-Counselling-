@@ -14,18 +14,18 @@ export function HomePackages() {
       </div>
       <div className="pkg-showcase reveal">
         <img
-          src="/packages-steps.webp"
-          width={1400}
-          height={1750}
-          loading="lazy"
-          alt="3 steps to your medical seat: 01 Basic Data Package, your first step into counselling. 02 Personalized Counselling, one-on-one guidance and your own plan. 03 Complete Counselling Support, complete assistance from start to finish."
-        />
-        <img
           src="/packages-basic-data.webp"
           width={1400}
           height={1575}
           loading="lazy"
           alt="Basic Data Package, ₹4,999: a college list matched to your rank, category and home state, options across AIQ, State, Deemed, Management and NRI quotas, previous-year cutoff and closing-rank data, and fee and seat details. Optional add-ons: Personalized Counselling and Complete Counselling Support."
+        />
+        <img
+          src="/packages-steps.webp"
+          width={1400}
+          height={1750}
+          loading="lazy"
+          alt="3 steps to your medical seat: 01 Basic Data Package, your first step into counselling. 02 Personalized Counselling, one-on-one guidance and your own plan. 03 Complete Counselling Support, complete assistance from start to finish."
         />
       </div>
       <div className="reveal" style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center", marginTop: 36 }}>

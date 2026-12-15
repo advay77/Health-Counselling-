@@ -1,3 +1,4 @@
+import { allDocuments } from "./documents";
 export type FaqBlock =
   | { type: "p"; text: string }
   | { type: "ol" | "ul"; items: string[] }
@@ -7,23 +8,7 @@ export type FaqBlock =
 
 export type Faq = { c: number; q: string; blocks: FaqBlock[] };
 
-const docs = [
-  "NEET UG Admit Card",
-  "NEET UG Score Card / Rank Letter",
-  "MCC / State Seat Allotment Letter",
-  "Class 10 Marksheet",
-  "Class 10 Passing Certificate",
-  "Class 12 Marksheet",
-  "Class 12 Passing Certificate",
-  "Date of Birth Certificate (if required separately)",
-  "Valid Photo ID – Aadhaar / Passport / PAN / Driving Licence",
-  "8 recent passport-size photographs (as prescribed)",
-  "Category Certificate – SC/ST/OBC-NCL/EWS, if applicable",
-  "PwBD Certificate / Eligibility Certificate, if applicable",
-  "Domicile Certificate, if required by the state",
-  "Migration Certificate, if required",
-  "Transfer Certificate / School Leaving Certificate, if required",
-];
+const docs = allDocuments;
 
 export const faqCategories = ["All", "NEET UG Quota", "Rules & Eligibility", "Reporting & Documents", "Fees"];
 

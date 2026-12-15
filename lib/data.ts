@@ -138,3 +138,8 @@ export const courses = [
   { k: "MDS", lvl: "PG", name: "Master of Dental Surgery", dur: "3 years", elig: "NEET MDS", about: "Dental specialties after BDS.", jobs: ["Specialist practice", "Academics", "Research"], bg: "#EADFFF" },
 ];
 
+
+// Real feedback from students or parents, shared with their permission.
+// The "Students we've guided" section on the home page stays hidden while this list is empty.
+export type Testimonial = { quote: string; name: string; detail: string };
+export const testimonials: Testimonial[] = [];
