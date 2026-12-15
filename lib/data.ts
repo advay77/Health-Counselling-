@@ -1,5 +1,10 @@
 export const display = "'Bricolage Grotesque', sans-serif";
 
+export const socialLinks = {
+  facebook: "https://www.facebook.com/share/1Cgy4i7yy6/",
+  instagram: "https://www.instagram.com/aatrye_counselling/",
+};
+
 export const nav = [
   { href: "/", key: "home", label: "Home" },
   { href: "/services", key: "services", label: "Services" },

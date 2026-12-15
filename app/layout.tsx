@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./motion.css";
+import { socialLinks } from "@/lib/data";
 
 const siteUrl = "https://www.aatryecounselling.in";
 
@@ -38,6 +39,7 @@ const jsonLd = {
     addressCountry: "IN",
   },
   areaServed: "IN",
+  sameAs: Object.values(socialLinks),
   description:
     "Medical admission counselling for NEET UG and PG, including state quota, all-India quota, deemed, management and NRI seats.",
 };

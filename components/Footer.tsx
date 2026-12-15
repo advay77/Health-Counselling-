@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { display } from "@/lib/data";
+import { display, socialLinks } from "@/lib/data";
+import { FacebookIcon, InstagramIcon } from "./Icons";
+
+const socials = [
+  { label: "Facebook", href: socialLinks.facebook, Icon: FacebookIcon },
+  { label: "Instagram", href: socialLinks.instagram, Icon: InstagramIcon },
+];
 
 const words = ["Dream", "Plan", "Achieve", "MBBS", "BDS", "MD / MS", "Dream", "Plan", "Achieve", "MBBS", "BDS", "MD / MS"];
 
@@ -26,6 +32,13 @@ export function Footer() {
           <Link href="/contact" className="btn shine" style={{ display: "inline-block", background: "#FF6B4A", color: "#1F0C06", textDecoration: "none", fontWeight: 700, padding: "14px 22px", borderRadius: 999 }}>
             Book a free call <span className="arrow" style={{ display: "inline-block" }}>→</span>
           </Link>
+          <div style={{ display: "flex", gap: 10, marginTop: 22 }}>
+            {socials.map(({ label, href, Icon }) => (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Aatrye Counselling on ${label}`} title={label} className="lift" style={{ width: 40, height: 40, borderRadius: "50%", border: "1.5px solid #2E6B63", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <Icon color="#FFFFFF" size={18} />
+              </a>
+            ))}
+          </div>
         </div>
         <div style={{ flex: "0 1 160px" }}>
           <p style={{ margin: "0 0 16px", fontWeight: 700, color: "#FFFFFF" }}>Explore</p>
