@@ -5,10 +5,41 @@ import { display } from "@/lib/data";
 import { faqCategories, faqs, type FaqBlock } from "@/lib/faqs";
 import { ChatIcon, MailIcon, PhoneIcon } from "./Icons";
 
-const ENQUIRY_EMAIL = "aatryeconsulting@gmail.com";
-const ENQUIRY_ENDPOINT = `https://formsubmit.co/ajax/${ENQUIRY_EMAIL}`;
+// Web3Forms delivers each enquiry to aatryeconsulting@gmail.com. The access key is public by design.
+const ENQUIRY_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_KEY = "0b85f4ef-e78b-4b24-a65d-e75441fda6aa";
 
-const field: CSSProperties = { font: "inherit", padding: 14, borderRadius: 14, border: "1.5px solid rgba(255,255,255,.2)", background: "rgba(255,255,255,.08)", color: "#FFFFFF" };
+const STATES = [
+  "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand",
+  "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab",
+  "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
+  "Andaman & Nicobar Islands", "Chandigarh", "Dadra & Nagar Haveli and Daman & Diu", "Delhi", "Jammu & Kashmir", "Ladakh", "Lakshadweep", "Puducherry",
+  "Outside India (NRI)",
+];
+const CATEGORIES = ["General", "EWS", "OBC-NCL", "SC", "ST"];
+const PREFERENCES = ["Government seats only", "Government + private", "Deemed / management quota", "NRI quota", "Not sure yet"];
+
+const field: CSSProperties = { font: "inherit", padding: 14, borderRadius: 14, border: "1.5px solid rgba(255,255,255,.2)", background: "rgba(255,255,255,.08)", color: "#FFFFFF", width: "100%", boxSizing: "border-box" };
+const selectField: CSSProperties = { ...field, appearance: "auto" };
+const labelStyle: CSSProperties = { display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600, color: "#D7F0E8" };
+const optionStyle: CSSProperties = { color: "#0B2E2C", background: "#FFFFFF" };
+const backBtn: CSSProperties = { background: "none", border: "none", color: "#86A9A0", cursor: "pointer", fontWeight: 600 };
+
+function ChipGroup({ label, options, value, onChange }: { label: string; options: string[]; value: string; onChange: (v: string) => void }) {
+  return (
+    <fieldset style={{ gridColumn: "1 / -1", border: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
+      <legend style={{ fontSize: 14, fontWeight: 600, color: "#D7F0E8", padding: 0, marginBottom: 8 }}>{label}</legend>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+        {options.map((o) => {
+          const on = value === o;
+          return (
+            <button key={o} type="button" aria-pressed={on} onClick={() => onChange(on ? "" : o)} style={{ cursor: "pointer", font: "inherit", fontSize: 14, fontWeight: 600, padding: "9px 14px", borderRadius: 999, border: on ? "1.5px solid #14B8A6" : "1.5px solid rgba(255,255,255,.2)", background: on ? "rgba(20,184,166,.25)" : "rgba(255,255,255,.06)", color: "#FFFFFF" }}>{o}</button>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
 
 function Checklist({ items }: { items: string[] }) {
   const [done, setDone] = useState<boolean[]>(() => items.map(() => false));
@@ -83,26 +114,51 @@ export function ContactPage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [rank, setRank] = useState("");
+  const [score, setScore] = useState("");
+  const [domicile, setDomicile] = useState("");
+  const [category, setCategory] = useState("");
+  const [pwd, setPwd] = useState(false);
+  const [preference, setPreference] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [formError, setFormError] = useState("");
   const [waLink, setWaLink] = useState("");
   const [sending, setSending] = useState(false);
   const list = faqs.map((f, i) => ({ ...f, i })).filter((f) => cat === 0 || f.c === cat);
+  const maxScore = exam === "NEET UG" ? 720 : exam === "NEET PG" || exam === "NEET MDS" ? 800 : undefined;
+
+  function resetForm() {
+    setStep(1); setWho(""); setExam(""); setName(""); setPhone(""); setRank(""); setScore(""); setDomicile("");
+    setCategory(""); setPwd(false); setPreference(""); setEmail(""); setMessage(""); setFormError(""); setWaLink("");
+  }
 
   async function sendEnquiry(e: FormEvent) {
     e.preventDefault();
     if (sending) return;
     const cleanName = name.trim();
     const cleanPhone = phone.trim();
+    const cleanEmail = email.trim();
     if (!cleanName || cleanPhone.replace(/\D/g, "").length < 10) {
       setFormError("Please enter your name and a 10-digit mobile number.");
       return;
     }
-    const details = {
-      Who: who || "Not selected",
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setFormError("Please check your email address, or leave it blank.");
+      return;
+    }
+    const details: Record<string, string> = {
+      "Who is asking": who || "Not selected",
       Counselling: exam || "Not selected",
       Name: cleanName,
-      Phone: cleanPhone,
-      "NEET rank or score": rank.trim() || "Not shared",
+      "Phone / WhatsApp": cleanPhone,
+      Email: cleanEmail || "Not shared",
+      "State of domicile": domicile || "Not shared",
+      Category: category ? `${category}${pwd ? " + PwD" : ""}` : pwd ? "PwD" : "Not shared",
+      "NEET score": score.trim() || "Not shared",
+      "All India Rank": rank.trim() || "Not shared",
+      "Seat preference": preference || "Not shared",
+      Message: message.trim() || "—",
     };
     const text = ["New website enquiry", ...Object.entries(details).map(([k, v]) => `${k}: ${v}`)].join("\n");
     setWaLink(`https://wa.me/919211203953?text=${encodeURIComponent(text)}`);
@@ -113,15 +169,17 @@ export function ContactPage() {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          _subject: `New website enquiry from ${cleanName}`,
-          _template: "table",
-          _captcha: "false",
+          access_key: WEB3FORMS_KEY,
+          subject: `New ${exam || "counselling"} enquiry from ${cleanName}`,
+          from_name: "Aatrye Counselling website",
+          ...(cleanEmail ? { replyto: cleanEmail } : {}),
+          botcheck: honeypot,
           ...details,
         }),
       });
-      const data = (await res.json().catch(() => null)) as { success?: string | boolean; message?: string } | null;
-      if (!res.ok || String(data?.success) !== "true") throw new Error(data?.message || `HTTP ${res.status}`);
-      setStep(4);
+      const data = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+      if (!res.ok || data?.success !== true) throw new Error(data?.message || `HTTP ${res.status}`);
+      setStep(5);
     } catch {
       setFormError("We couldn't send your enquiry right now. Please try again, or send it to us on WhatsApp.");
     } finally {
@@ -171,10 +229,10 @@ export function ContactPage() {
           <div style={{ position: "relative" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, color: "#86A9A0", fontWeight: 600 }}>
               <span>Quick enquiry</span>
-              <span>Step {Math.min(step, 3)} of 3</span>
+              <span>Step {Math.min(step, 4)} of 4</span>
             </div>
             <div style={{ height: 6, background: "rgba(255,255,255,.12)", borderRadius: 99, margin: "12px 0 28px", overflow: "hidden" }}>
-              <div style={{ height: "100%", width: `${(Math.min(step, 3) / 3) * 100}%`, background: "linear-gradient(90deg, #14B8A6, #FFC94D)", borderRadius: 99, transition: "width .5s cubic-bezier(.2,.7,.2,1)" }} />
+              <div style={{ height: "100%", width: `${(Math.min(step, 4) / 4) * 100}%`, background: "linear-gradient(90deg, #14B8A6, #FFC94D)", borderRadius: 99, transition: "width .5s cubic-bezier(.2,.7,.2,1)" }} />
             </div>
 
             {step === 1 && (
@@ -207,11 +265,54 @@ export function ContactPage() {
             )}
 
             {step === 3 && (
+              <form className="rise" onSubmit={(e) => { e.preventDefault(); setStep(4); }} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: 14 }}>
+                <div style={{ gridColumn: "1 / -1", marginBottom: 4 }}>
+                  <h2 style={{ margin: 0, fontFamily: display, fontSize: "clamp(26px, 2.6vw, 36px)", fontWeight: 800 }}>About the candidate</h2>
+                  <p style={{ margin: "6px 0 0", fontSize: 14, color: "#B9D6CE" }}>All optional. It helps us check your seat chances before we call.</p>
+                </div>
+                <label style={labelStyle}>State of domicile
+                  <select value={domicile} onChange={(e) => setDomicile(e.target.value)} style={selectField}>
+                    <option value="" style={optionStyle}>Select state</option>
+                    {STATES.map((s) => <option key={s} value={s} style={optionStyle}>{s}</option>)}
+                  </select>
+                </label>
+                <label style={labelStyle}>Category
+                  <select value={category} onChange={(e) => setCategory(e.target.value)} style={selectField}>
+                    <option value="" style={optionStyle}>Select category</option>
+                    {CATEGORIES.map((c) => <option key={c} value={c} style={optionStyle}>{c}</option>)}
+                  </select>
+                </label>
+                <label style={labelStyle}>NEET score{maxScore ? ` (out of ${maxScore})` : ""}
+                  <input value={score} onChange={(e) => setScore(e.target.value)} type="text" inputMode="numeric" placeholder="e.g. 612" style={field} />
+                </label>
+                <label style={labelStyle}>All India Rank
+                  <input value={rank} onChange={(e) => setRank(e.target.value)} type="text" inputMode="numeric" placeholder="e.g. 24,500" style={field} />
+                </label>
+                <label style={{ gridColumn: "1 / -1", display: "flex", gap: 10, alignItems: "center", fontSize: 14, fontWeight: 600, color: "#D7F0E8", cursor: "pointer" }}>
+                  <input type="checkbox" checked={pwd} onChange={(e) => setPwd(e.target.checked)} style={{ width: 18, height: 18 }} />
+                  Candidate has a PwD certificate
+                </label>
+                <ChipGroup label="Seat preference" options={PREFERENCES} value={preference} onChange={setPreference} />
+                <div style={{ gridColumn: "1 / -1", display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "space-between" }}>
+                  <button type="button" onClick={() => setStep(2)} style={backBtn}>← Back</button>
+                  <span style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+                    <button type="button" onClick={() => setStep(4)} style={{ ...backBtn, color: "#B9D6CE" }}>Skip</button>
+                    <button type="submit" className="btn shine" style={{ fontWeight: 700, background: "#FF6B4A", color: "#1F0C06", border: "none", borderRadius: 999, padding: "15px 26px", cursor: "pointer" }}>Next →</button>
+                  </span>
+                </div>
+              </form>
+            )}
+
+            {step === 4 && (
               <form className="rise" onSubmit={sendEnquiry} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: 14 }}>
                 <h2 style={{ gridColumn: "1 / -1", margin: "0 0 4px", fontFamily: display, fontSize: "clamp(26px, 2.6vw, 36px)", fontWeight: 800 }}>Where can we reach you?</h2>
-                <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600, color: "#D7F0E8" }}>Full name<input required value={name} onChange={(e) => setName(e.target.value)} type="text" style={field} /></label>
-                <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600, color: "#D7F0E8" }}>Phone<input required value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" placeholder="10-digit mobile" style={field} /></label>
-                <label style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600, color: "#D7F0E8" }}>NEET rank or score (optional)<input value={rank} onChange={(e) => setRank(e.target.value)} type="text" style={field} /></label>
+                <label style={labelStyle}>Full name *<input required value={name} onChange={(e) => setName(e.target.value)} type="text" autoComplete="name" style={field} /></label>
+                <label style={labelStyle}>Phone / WhatsApp *<input required value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" inputMode="tel" placeholder="10-digit mobile" style={field} /></label>
+                <label style={{ ...labelStyle, gridColumn: "1 / -1" }}>Email (optional)<input value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="email" placeholder="you@example.com" style={field} /></label>
+                <label style={{ ...labelStyle, gridColumn: "1 / -1" }}>Anything you want to tell us? (optional)
+                  <textarea value={message} onChange={(e) => setMessage(e.target.value)} rows={3} placeholder="Colleges you're targeting, budget, questions, a good time to call…" style={{ ...field, resize: "vertical" }} />
+                </label>
+                <input type="checkbox" tabIndex={-1} autoComplete="off" aria-hidden="true" checked={!!honeypot} onChange={(e) => setHoneypot(e.target.checked ? "1" : "")} style={{ display: "none" }} />
                 {formError ? (
                   <p role="alert" style={{ gridColumn: "1 / -1", margin: 0, color: "#FFC94D", fontSize: 14 }}>
                     {formError}
@@ -219,13 +320,13 @@ export function ContactPage() {
                   </p>
                 ) : null}
                 <div style={{ gridColumn: "1 / -1", display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "space-between" }}>
-                  <button type="button" onClick={() => setStep(2)} style={{ background: "none", border: "none", color: "#86A9A0", cursor: "pointer", fontWeight: 600 }}>← Back</button>
+                  <button type="button" onClick={() => setStep(3)} style={backBtn}>← Back</button>
                   <button type="submit" disabled={sending} className="btn shine" style={{ fontWeight: 700, background: "#FF6B4A", color: "#1F0C06", border: "none", borderRadius: 999, padding: "15px 26px", cursor: sending ? "wait" : "pointer", opacity: sending ? 0.7 : 1 }}>{sending ? "Sending…" : "Send enquiry →"}</button>
                 </div>
               </form>
             )}
 
-            {step === 4 && (
+            {step === 5 && (
               <div className="pop" style={{ textAlign: "center", padding: "20px 0" }}>
                 <div style={{ position: "relative", width: 86, height: 86, margin: "0 auto 18px" }}>
                   <span className="ring" style={{ position: "absolute", inset: 0, borderRadius: "50%", background: "#14B8A6" }} />
@@ -239,7 +340,7 @@ export function ContactPage() {
                 <p style={{ margin: "0 0 20px", color: "#B9D6CE" }}>Thank you. A counsellor will call you back soon. Want a faster reply? Message us on WhatsApp too.</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
                   <a href={waLink} target="_blank" rel="noopener noreferrer" className="btn shine" style={{ fontWeight: 700, background: "#25D366", color: "#04201C", borderRadius: 999, padding: "15px 26px", textDecoration: "none" }}>Chat on WhatsApp</a>
-                  <button type="button" onClick={() => { setStep(1); setWho(""); setExam(""); setName(""); setPhone(""); setRank(""); setFormError(""); setWaLink(""); }} style={{ background: "none", border: "1.5px solid rgba(255,255,255,.3)", color: "#FFFFFF", borderRadius: 999, padding: "12px 20px", cursor: "pointer", fontWeight: 600 }}>Start again</button>
+                  <button type="button" onClick={resetForm} style={{ background: "none", border: "1.5px solid rgba(255,255,255,.3)", color: "#FFFFFF", borderRadius: 999, padding: "12px 20px", cursor: "pointer", fontWeight: 600 }}>Start again</button>
                 </div>
               </div>
             )}
