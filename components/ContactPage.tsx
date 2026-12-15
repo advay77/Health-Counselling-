@@ -10,7 +10,7 @@ const ENQUIRY_ENDPOINT = "https://api.web3forms.com/submit";
 const WEB3FORMS_KEY = "0b85f4ef-e78b-4b24-a65d-e75441fda6aa";
 // Google Apps Script web app that adds each enquiry as a row in the leads sheet.
 // Setup: integrations/README.md. Leave empty to send email only.
-const SHEET_ENDPOINT = "";
+const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycby7-EEeSeHIe6mtiRIVzM1gH2UOVDqA8-YSk-Jvg1qcJQ64dljsKMpD7SBjsxMN8RKZtA/exec";
 
 function saveToSheet(payload: Record<string, string>) {
   if (!SHEET_ENDPOINT) return Promise.resolve();
