@@ -128,14 +128,14 @@ export const costs = [
 ];
 
 export const courses = [
-  { k: "MBBS", lvl: "UG", name: "Bachelor of Medicine and Bachelor of Surgery", dur: "5.5 years", elig: "NEET UG", about: "Classroom learning, lab work and clinical rotations.", jobs: ["Clinical practice", "Residency", "Research"], bg: "#CDEFE4" },
-  { k: "BDS", lvl: "UG", name: "Bachelor of Dental Surgery", dur: "5 years", elig: "NEET UG", about: "Diagnose, prevent and treat dental and oral diseases.", jobs: ["Dental practice", "Hospitals", "Academics"], bg: "#FFE3D6" },
-  { k: "BAMS", lvl: "UG", name: "Bachelor of Ayurvedic Medicine and Surgery", dur: "5.5 years", elig: "NEET", about: "Ayurveda alongside modern medicine.", jobs: ["Ayurvedic doctor", "Research", "Panchakarma"], bg: "#FFEFC2" },
-  { k: "BHMS", lvl: "UG", name: "Bachelor of Homeopathic Medicine and Surgery", dur: "5.5 years", elig: "NEET", about: "The homeopathic system of medicine.", jobs: ["Homeopathic doctor", "Research", "Public health"], bg: "#CDEFE4" },
-  { k: "BUMS", lvl: "UG", name: "Bachelor of Unani Medicine and Surgery", dur: "5.5 years", elig: "NEET", about: "Unani principles, diagnosis and treatment.", jobs: ["Unani doctor", "Research", "Academics"], bg: "#FFE3D6" },
-  { k: "BVSc", lvl: "UG", name: "Bachelor of Veterinary Science", dur: "5.5 years", elig: "NEET", about: "Animal medicine, surgery and husbandry.", jobs: ["Veterinary doctor", "Livestock officer", "Research"], bg: "#FFEFC2" },
-  { k: "MD / MS / DNB", lvl: "PG", name: "Doctor of Medicine / Master of Surgery / Diplomate of National Board", dur: "3 years", elig: "NEET PG", about: "MD for non-surgical, MS for surgical specialties, and DNB through National Board hospitals.", jobs: ["Specialist", "DM / MCh", "Academics"], bg: "#D9E8FF" },
-  { k: "MDS", lvl: "PG", name: "Master of Dental Surgery", dur: "3 years", elig: "NEET MDS", about: "Dental specialties after BDS.", jobs: ["Specialist practice", "Academics", "Research"], bg: "#EADFFF" },
+  { k: "MBBS", img: "/courses/mbbs.webp", lvl: "UG", name: "Bachelor of Medicine and Bachelor of Surgery", dur: "5.5 years", elig: "NEET UG", about: "Classroom learning, lab work and clinical rotations.", jobs: ["Clinical practice", "Residency", "Research"], bg: "#CDEFE4" },
+  { k: "BDS", img: "/courses/bds.webp", lvl: "UG", name: "Bachelor of Dental Surgery", dur: "5 years", elig: "NEET UG", about: "Diagnose, prevent and treat dental and oral diseases.", jobs: ["Dental practice", "Hospitals", "Academics"], bg: "#FFE3D6" },
+  { k: "BAMS", img: "/courses/bams.webp", lvl: "UG", name: "Bachelor of Ayurvedic Medicine and Surgery", dur: "5.5 years", elig: "NEET", about: "Ayurveda alongside modern medicine.", jobs: ["Ayurvedic doctor", "Research", "Panchakarma"], bg: "#FFEFC2" },
+  { k: "BHMS", img: "/courses/bhms.webp", lvl: "UG", name: "Bachelor of Homeopathic Medicine and Surgery", dur: "5.5 years", elig: "NEET", about: "The homeopathic system of medicine.", jobs: ["Homeopathic doctor", "Research", "Public health"], bg: "#CDEFE4" },
+  { k: "BUMS", img: "/courses/bums.webp", lvl: "UG", name: "Bachelor of Unani Medicine and Surgery", dur: "5.5 years", elig: "NEET", about: "Unani principles, diagnosis and treatment.", jobs: ["Unani doctor", "Research", "Academics"], bg: "#FFE3D6" },
+  { k: "BVSc", img: "/courses/bvsc.webp", lvl: "UG", name: "Bachelor of Veterinary Science", dur: "5.5 years", elig: "NEET", about: "Animal medicine, surgery and husbandry.", jobs: ["Veterinary doctor", "Livestock officer", "Research"], bg: "#FFEFC2" },
+  { k: "MD / MS / DNB", img: "/courses/md-ms.webp", lvl: "PG", name: "Doctor of Medicine / Master of Surgery / Diplomate of National Board", dur: "3 years", elig: "NEET PG", about: "MD for non-surgical, MS for surgical specialties, and DNB through National Board hospitals.", jobs: ["Specialist", "DM / MCh", "Academics"], bg: "#D9E8FF" },
+  { k: "MDS", img: "/courses/mds.webp", lvl: "PG", name: "Master of Dental Surgery", dur: "3 years", elig: "NEET MDS", about: "Dental specialties after BDS.", jobs: ["Specialist practice", "Academics", "Research"], bg: "#EADFFF" },
 ];
 
 

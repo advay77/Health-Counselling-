@@ -47,10 +47,12 @@ export function CoursesPage() {
             <button key={c.i} type="button" onClick={() => setFlipped((f) => ({ ...f, [c.i]: !f[c.i] }))} className="pop" aria-label={`${c.k} — flip card for details`} style={{ textAlign: "left", border: "none", background: "none", padding: 0, cursor: "pointer", height: 330, perspective: 1100 }}>
               <span style={{ display: "block", position: "relative", width: "100%", height: "100%", transformStyle: "preserve-3d", transition: "transform .7s cubic-bezier(.2,.7,.2,1)", transform: flipped[c.i] ? "rotateY(180deg)" : "rotateY(0deg)" }}>
                 <span style={{ position: "absolute", inset: 0, backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", background: c.bg, borderRadius: 26, padding: 24, display: "flex", flexDirection: "column", overflow: "hidden" }}>
-                  <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: 1.5, color: "#0B2E2C", opacity: 0.7 }}>{c.lvl === "UG" ? "UNDERGRADUATE" : "POSTGRADUATE"}</span>
-                  <span style={{ fontFamily: display, fontSize: c.k.length > 10 ? 34 : 56, fontWeight: 800, lineHeight: 1.05, marginTop: "auto", color: "#0B2E2C" }}>{c.k}</span>
-                  <span style={{ marginTop: 10, fontSize: 15, fontWeight: 600, color: "#0B2E2C", lineHeight: 1.4 }}>{c.name}</span>
-                  <span style={{ marginTop: 16, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <img src={c.img} alt="" aria-hidden="true" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 30%" }} />
+                  <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${c.bg}00 0%, ${c.bg}14 30%, ${c.bg}B8 52%, ${c.bg}F2 68%, ${c.bg} 100%)` }} />
+                  <span style={{ position: "relative", alignSelf: "flex-start", fontSize: 11, fontWeight: 700, letterSpacing: 1.5, color: "#0B2E2C", background: "rgba(255,255,255,.88)", padding: "6px 10px", borderRadius: 999 }}>{c.lvl === "UG" ? "UNDERGRADUATE" : "POSTGRADUATE"}</span>
+                  <span style={{ position: "relative", fontFamily: display, fontSize: c.k.length > 10 ? 34 : 56, fontWeight: 800, lineHeight: 1.05, marginTop: "auto", color: "#0B2E2C" }}>{c.k}</span>
+                  <span style={{ position: "relative", marginTop: 10, fontSize: 15, fontWeight: 600, color: "#0B2E2C", lineHeight: 1.4 }}>{c.name}</span>
+                  <span style={{ position: "relative", marginTop: 16, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <span style={{ background: "rgba(11,46,44,.1)", padding: "6px 12px", borderRadius: 999, fontSize: 13, fontWeight: 700, color: "#0B2E2C" }}>{c.dur}</span>
                     <span style={{ width: 38, height: 38, borderRadius: "50%", background: "#0B2E2C", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18 }}>↻</span>
                   </span>
