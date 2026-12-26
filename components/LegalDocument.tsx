@@ -52,7 +52,7 @@ export function LegalDocument({ doc, showBack = true }: { doc: LegalDoc; showBac
       <p className="rise d2" style={{ margin: "16px 0 0", color: "#40524F", lineHeight: 1.6 }}>
         Website: {legalContact.website}
         <br />
-        Effective date: {legalContact.effective}
+        Effective date: {doc.effective ?? legalContact.effective}
       </p>
       <nav style={{ marginTop: 28, background: "#FFFFFF", border: "1px solid #E3EEEA", borderRadius: 18, padding: "16px 18px" }}>
         <p style={{ margin: 0, fontSize: 13, fontWeight: 700, letterSpacing: 0.4, color: "#0D9488" }}>ON THIS PAGE</p>

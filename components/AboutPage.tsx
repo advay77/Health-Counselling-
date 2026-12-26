@@ -36,7 +36,7 @@ export function AboutPage() {
           </div>
           <div className="pop d3" style={{ flex: "0 1 380px", minWidth: 0, position: "relative" }}>
             <div className="float" style={{ background: "#FFFFFF", borderRadius: 32, padding: 32, boxShadow: "0 30px 60px -24px rgba(11,46,44,.35)" }}>
-              <img src="/logo.webp" alt="Aatrye Consultancy — Empowering career journeys" style={{ width: "100%", height: "auto", display: "block" }} />
+              <img src="/logo.webp" width={640} height={218} alt="Aatrye Consultancy — Empowering career journeys" style={{ width: "100%", height: "auto", display: "block" }} />
             </div>
             <div className="float2" style={{ position: "absolute", left: -18, bottom: -26, background: "#0B2E2C", color: "#FFFFFF", borderRadius: 18, padding: "14px 18px", fontWeight: 700, fontSize: 14 }}>5–6 years guiding aspirants</div>
           </div>

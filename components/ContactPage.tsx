@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type CSSProperties, type FormEvent } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { display } from "@/lib/data";
 import { faqCategories, faqs, type FaqBlock } from "@/lib/faqs";
 import { ChatIcon, MailIcon, PhoneIcon } from "./Icons";
@@ -137,6 +138,17 @@ export function ContactPage() {
   const [formError, setFormError] = useState("");
   const [waLink, setWaLink] = useState("");
   const [sending, setSending] = useState(false);
+  const stepRef = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
+  // Move keyboard and screen-reader focus to the new step's heading when the step changes.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    // preventScroll: the card clips a decorative glow, and a focus scroll would shift it sideways.
+    stepRef.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
+  }, [step]);
   const list = faqs.map((f, i) => ({ ...f, i })).filter((f) => cat === 0 || f.c === cat);
   const maxScore = exam === "NEET UG" ? 720 : exam === "NEET PG" || exam === "NEET MDS" ? 800 : undefined;
 
@@ -240,7 +252,7 @@ export function ContactPage() {
       <section style={{ maxWidth: 1240, margin: "0 auto", padding: "clamp(40px, 5vw, 72px) 20px", display: "flex", flexWrap: "wrap", gap: 24, alignItems: "stretch" }}>
         <div className="reveal" style={{ flex: "3 1 460px", minWidth: 0, background: "#0B2E2C", color: "#FFFFFF", borderRadius: 32, padding: "clamp(24px, 3.4vw, 44px)", position: "relative", overflow: "hidden" }}>
           <div className="glow" style={{ position: "absolute", width: 420, height: 420, right: -160, top: -160, borderRadius: "50%", background: "radial-gradient(circle, rgba(20,184,166,.4), transparent 65%)" }} aria-hidden="true" />
-          <div style={{ position: "relative" }}>
+          <div ref={stepRef} style={{ position: "relative" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 13, color: "#86A9A0", fontWeight: 600 }}>
               <span>Quick enquiry</span>
               <span>Step {Math.min(step, 4)} of 4</span>
@@ -251,7 +263,7 @@ export function ContactPage() {
 
             {step === 1 && (
               <div className="rise">
-                <h2 style={{ margin: "0 0 18px", fontFamily: display, fontSize: "clamp(26px, 2.6vw, 36px)", fontWeight: 800 }}>Who&apos;s asking?</h2>
+                <h2 tabIndex={-1} style={{ margin: "0 0 18px", fontFamily: display, fontSize: "clamp(26px, 2.6vw, 36px)", fontWeight: 800 }}>Who&apos;s asking?</h2>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 180px), 1fr))", gap: 12 }}>
                   {[
                     { k: "Student", d: "I am preparing or have my result" },
@@ -268,7 +280,7 @@ export function ContactPage() {
 
             {step === 2 && (
               <div className="rise">
-                <h2 style={{ margin: "0 0 18px", fontFamily: display, fontSize: "clamp(26px, 2.6vw, 36px)", fontWeight: 800 }}>Which counselling?</h2>
+                <h2 tabIndex={-1} style={{ margin: "0 0 18px", fontFamily: display, fontSize: "clamp(26px, 2.6vw, 36px)", fontWeight: 800 }}>Which counselling?</h2>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 150px), 1fr))", gap: 12 }}>
                   {["NEET UG", "NEET PG", "NEET MDS", "Not sure yet"].map((k) => (
                     <button key={k} type="button" onClick={() => { setExam(k); setStep(3); }} className="lift" style={{ cursor: "pointer", background: exam === k ? "rgba(20,184,166,.22)" : "rgba(255,255,255,.06)", border: "1.5px solid rgba(255,255,255,.18)", borderRadius: 18, padding: 18, color: "#FFFFFF", fontWeight: 700, fontSize: 16 }}>{k}</button>
@@ -281,7 +293,7 @@ export function ContactPage() {
             {step === 3 && (
               <form className="rise" onSubmit={(e) => { e.preventDefault(); setStep(4); }} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: 14 }}>
                 <div style={{ gridColumn: "1 / -1", marginBottom: 4 }}>
-                  <h2 style={{ margin: 0, fontFamily: display, fontSize: "clamp(26px, 2.6vw, 36px)", fontWeight: 800 }}>About the candidate</h2>
+                  <h2 tabIndex={-1} style={{ margin: 0, fontFamily: display, fontSize: "clamp(26px, 2.6vw, 36px)", fontWeight: 800 }}>About the candidate</h2>
                   <p style={{ margin: "6px 0 0", fontSize: 14, color: "#B9D6CE" }}>All optional. It helps us check your seat chances before we call.</p>
                 </div>
                 <label style={labelStyle}>State of domicile
@@ -319,14 +331,21 @@ export function ContactPage() {
 
             {step === 4 && (
               <form className="rise" onSubmit={sendEnquiry} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))", gap: 14 }}>
-                <h2 style={{ gridColumn: "1 / -1", margin: "0 0 4px", fontFamily: display, fontSize: "clamp(26px, 2.6vw, 36px)", fontWeight: 800 }}>Where can we reach you?</h2>
+                <h2 tabIndex={-1} style={{ gridColumn: "1 / -1", margin: "0 0 4px", fontFamily: display, fontSize: "clamp(26px, 2.6vw, 36px)", fontWeight: 800 }}>Where can we reach you?</h2>
                 <label style={labelStyle}>Full name *<input required value={name} onChange={(e) => setName(e.target.value)} type="text" autoComplete="name" style={field} /></label>
                 <label style={labelStyle}>Phone / WhatsApp *<input required value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" autoComplete="tel" inputMode="tel" placeholder="10-digit mobile" style={field} /></label>
                 <label style={{ ...labelStyle, gridColumn: "1 / -1" }}>Email (optional)<input value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="email" placeholder="you@example.com" style={field} /></label>
                 <label style={{ ...labelStyle, gridColumn: "1 / -1" }}>Anything you want to tell us? (optional)
                   <textarea value={message} onChange={(e) => setMessage(e.target.value)} rows={3} placeholder="Colleges you're targeting, budget, questions, a good time to call…" style={{ ...field, resize: "vertical" }} />
                 </label>
-                <input type="checkbox" tabIndex={-1} autoComplete="off" aria-hidden="true" checked={!!honeypot} onChange={(e) => setHoneypot(e.target.checked ? "1" : "")} style={{ display: "none" }} />
+                {/* Spam trap: kept off-screen rather than display:none, because form bots skip hidden fields but fill visible-looking text inputs. */}
+                <div aria-hidden="true" style={{ position: "absolute", left: -10000, top: "auto", width: 1, height: 1, overflow: "hidden" }}>
+                  <label>Company<input type="text" name="company" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></label>
+                </div>
+                <p style={{ gridColumn: "1 / -1", margin: 0, fontSize: 13, lineHeight: 1.55, color: "#B9D6CE" }}>
+                  By sending this, you agree that we store these details and contact you about counselling, as set out in our{" "}
+                  <Link href="/privacy-policy" style={{ color: "#FFFFFF", fontWeight: 700 }}>privacy policy</Link>.
+                </p>
                 {formError ? (
                   <p role="alert" style={{ gridColumn: "1 / -1", margin: 0, color: "#FFC94D", fontSize: 14 }}>
                     {formError}
@@ -350,7 +369,7 @@ export function ContactPage() {
                     </svg>
                   </span>
                 </div>
-                <h2 style={{ margin: "0 0 8px", fontFamily: display, fontSize: 32, fontWeight: 800 }}>Enquiry received</h2>
+                <h2 tabIndex={-1} style={{ margin: "0 0 8px", fontFamily: display, fontSize: 32, fontWeight: 800 }}>Enquiry received</h2>
                 <p style={{ margin: "0 0 20px", color: "#B9D6CE" }}>Thank you. A counsellor will call you back soon. Want a faster reply? Message us on WhatsApp too.</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
                   <a href={waLink} target="_blank" rel="noopener noreferrer" className="btn shine" style={{ fontWeight: 700, background: "#25D366", color: "#04201C", borderRadius: 999, padding: "15px 26px", textDecoration: "none" }}>Chat on WhatsApp</a>
@@ -391,11 +410,11 @@ export function ContactPage() {
               const isOpen = faq === f.i;
               return (
                 <div key={f.q} className="reveal" style={{ background: "#FBF8F3", borderRadius: 22, overflow: "hidden" }}>
-                  <button type="button" onClick={() => setFaq(isOpen ? -1 : f.i)} style={{ width: "100%", background: "none", border: "none", padding: "20px 22px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, textAlign: "left", cursor: "pointer", fontSize: "clamp(16px, 1.4vw, 18px)", fontWeight: 700, color: "#0B2E2C" }}>
+                  <button type="button" aria-expanded={isOpen} aria-controls={`faq-${f.i}`} onClick={() => setFaq(isOpen ? -1 : f.i)} style={{ width: "100%", background: "none", border: "none", padding: "20px 22px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, textAlign: "left", cursor: "pointer", fontSize: "clamp(16px, 1.4vw, 18px)", fontWeight: 700, color: "#0B2E2C" }}>
                     {f.q}
                     <span style={{ width: 34, height: 34, flex: "none", borderRadius: "50%", background: "#FF6B4A", color: "#1F0C06", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20, transition: "transform .35s", transform: isOpen ? "rotate(45deg)" : "rotate(0deg)" }}>+</span>
                   </button>
-                  {isOpen && <FaqAnswer blocks={f.blocks} />}
+                  {isOpen && <div id={`faq-${f.i}`}><FaqAnswer blocks={f.blocks} /></div>}
                 </div>
               );
             })}

@@ -24,7 +24,7 @@ export function Footer() {
       <div style={{ maxWidth: 1240, margin: "0 auto", padding: "64px 24px 40px", display: "flex", flexWrap: "wrap", gap: "48px 64px", justifyContent: "space-between" }}>
         <div style={{ flex: "1 1 300px", maxWidth: 380 }}>
           <div style={{ background: "#FFFFFF", borderRadius: 16, padding: "10px 14px", display: "inline-block" }}>
-            <img src="/logo.webp" alt="Aatrye Consultancy" style={{ height: 44, width: "auto", display: "block" }} />
+            <img src="/logo.webp" width={640} height={218} alt="Aatrye Consultancy" style={{ height: 44, width: "auto", display: "block" }} />
           </div>
           <p style={{ margin: "18px 0 22px", fontSize: 15, lineHeight: 1.7 }}>
             Medical admission counselling for NEET UG &amp; PG: state and all-India quota, NRI and management seats, from Delhi.

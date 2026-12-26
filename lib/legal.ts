@@ -16,11 +16,12 @@ export type LegalBlock =
   | { type: "contact" };
 
 export type LegalSection = { id: string; title: string; blocks: LegalBlock[] };
-export type LegalDoc = { title: string; sections: LegalSection[]; signoff?: string };
+export type LegalDoc = { title: string; sections: LegalSection[]; signoff?: string; effective?: string };
 
 const contact: LegalBlock = { type: "contact" };
 
 export const privacyPolicy: LegalDoc = {
+  effective: "26 December 2026",
   title: "Privacy Policy",
   sections: [
     {
@@ -133,6 +134,7 @@ export const privacyPolicy: LegalDoc = {
       title: "12. Third-Party Platforms",
       blocks: [
         { type: "p", text: "Our services may involve WhatsApp, email providers, social media platforms, educational institutions and other external services." },
+        { type: "p", text: "When you submit the enquiry form on this website, your details are sent to two service providers that process them on our behalf: Web3Forms, which delivers the enquiry to our official email inbox, and Google (Google Sheets and Apps Script), where the enquiry is stored in our leads sheet so a counsellor can follow up. If you choose to message us on WhatsApp, your details are also shared through WhatsApp." },
         { type: "p", text: "Those platforms may process information under their own privacy policies and terms. Aatrye does not control their independent privacy practices." },
       ],
     },
