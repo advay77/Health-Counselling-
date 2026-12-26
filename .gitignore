@@ -27,3 +27,4 @@ out/
 .npm-cache/
 _ref/
 
+*.tsbuildinfo
