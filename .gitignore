@@ -28,3 +28,5 @@ out/
 _ref/
 
 *.tsbuildinfo
+.vercel
+.env*

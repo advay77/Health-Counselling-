@@ -5,10 +5,19 @@ export const socialLinks = {
   instagram: "https://www.instagram.com/aatrye_counselling/",
 };
 
+export const indianStates = [
+  "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand",
+  "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab",
+  "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
+  "Andaman & Nicobar Islands", "Chandigarh", "Dadra & Nagar Haveli and Daman & Diu", "Delhi", "Jammu & Kashmir", "Ladakh", "Lakshadweep", "Puducherry",
+  "Outside India (NRI)",
+];
+
 export const nav = [
   { href: "/", key: "home", label: "Home" },
   { href: "/services", key: "services", label: "Services" },
   { href: "/courses", key: "courses", label: "Courses" },
+  { href: "/blog", key: "blog", label: "Blog" },
   { href: "/about", key: "about", label: "About" },
   { href: "/contact", key: "contact", label: "Contact" },
 ] as const;

@@ -9,6 +9,7 @@ import { PhoneIcon } from "./Icons";
 function activeKey(path: string) {
   if (path.startsWith("/services")) return "services";
   if (path.startsWith("/courses")) return "courses";
+  if (path.startsWith("/blog")) return "blog";
   if (path.startsWith("/about")) return "about";
   if (path.startsWith("/contact")) return "contact";
   return "home";

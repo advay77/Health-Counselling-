@@ -46,6 +46,7 @@ export function Footer() {
             <Link href="/" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Home</Link>
             <Link href="/services" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Services</Link>
             <Link href="/courses" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Courses</Link>
+            <Link href="/blog" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Blog</Link>
             <Link href="/about" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>About</Link>
             <Link href="/contact" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Contact &amp; FAQ</Link>
           </div>

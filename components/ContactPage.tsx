@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { display } from "@/lib/data";
+import { display, indianStates as STATES } from "@/lib/data";
 import { faqCategories, faqs, type FaqBlock } from "@/lib/faqs";
 import { ChatIcon, MailIcon, PhoneIcon } from "./Icons";
 
@@ -22,13 +22,6 @@ function saveToSheet(payload: Record<string, string>) {
   );
 }
 
-const STATES = [
-  "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand",
-  "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab",
-  "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
-  "Andaman & Nicobar Islands", "Chandigarh", "Dadra & Nagar Haveli and Daman & Diu", "Delhi", "Jammu & Kashmir", "Ladakh", "Lakshadweep", "Puducherry",
-  "Outside India (NRI)",
-];
 const CATEGORIES = ["General", "EWS", "OBC-NCL", "SC", "ST"];
 const PREFERENCES = ["Government seats only", "Government + private", "Deemed / management quota", "NRI quota", "Not sure yet"];
 
@@ -189,6 +182,24 @@ export function ContactPage() {
     setFormError("");
     setSending(true);
     const sheetSaved = saveToSheet({ ...details, botcheck: honeypot });
+    // Also save to the admin panel's database. Fire-and-forget: email and the sheet still work if this fails.
+    const dbSaved = fetch("/api/enquiries/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        vertical: "medical",
+        studentName: cleanName,
+        studentPhone: cleanPhone,
+        email: cleanEmail,
+        message: message.trim(),
+        consentPrivacy: true,
+        company: honeypot,
+        details: Object.fromEntries(
+          Object.entries({ "Who is asking": who, Counselling: exam, "State of domicile": domicile, Category: details.Category, "NEET score": score.trim(), "All India Rank": rank.trim(), "Seat preference": preference })
+            .filter(([, v]) => v && v !== "Not shared"),
+        ),
+      }),
+    }).then(() => undefined, () => undefined);
     try {
       const res = await fetch(ENQUIRY_ENDPOINT, {
         method: "POST",
@@ -208,7 +219,7 @@ export function ContactPage() {
     } catch {
       setFormError("We couldn't send your enquiry right now. Please try again, or send it to us on WhatsApp.");
     } finally {
-      await sheetSaved;
+      await Promise.all([sheetSaved, dbSaved]);
       setSending(false);
     }
   }
