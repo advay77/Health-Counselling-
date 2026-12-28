@@ -4,13 +4,18 @@ import { asc, desc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { availabilitySlots, bookingStatus, bookings, enquiries, packages, reportStatus, staff } from "@/db/schema";
 import { isAdmin, requireStaff } from "@/lib/auth";
+import { Pager, pageFrom } from "@/components/Pager";
 import { istDateTime, label, rupees } from "@/lib/format";
 import { updateBooking } from "./actions";
 
-export default async function BookingsPage() {
+const PER_PAGE = 50;
+
+export default async function BookingsPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const me = await requireStaff();
+  const sp = await searchParams;
+  const page = pageFrom(sp.page);
   const counsellor = alias(staff, "counsellor");
-  const rows = await db
+  const fetched = await db
     .select({ b: bookings, student: enquiries.studentName, enquiryId: enquiries.id, pkg: packages.name, who: counsellor.name, startsAt: availabilitySlots.startsAt })
     .from(bookings)
     .innerJoin(enquiries, eq(enquiries.id, bookings.enquiryId))
@@ -19,7 +24,9 @@ export default async function BookingsPage() {
     .leftJoin(availabilitySlots, eq(availabilitySlots.id, bookings.slotId))
     .where(isAdmin(me) ? undefined : eq(bookings.counsellorId, me.id))
     .orderBy(desc(bookings.createdAt))
-    .limit(200);
+    .limit(PER_PAGE + 1)
+    .offset((page - 1) * PER_PAGE);
+  const rows = fetched.slice(0, PER_PAGE);
   const team = isAdmin(me) ? await db.select().from(staff).where(eq(staff.active, true)).orderBy(asc(staff.name)) : [];
   const editable = bookingStatus.enumValues.filter((s) => s !== "confirmed" && s !== "pending_payment");
 
@@ -27,7 +34,12 @@ export default async function BookingsPage() {
     <>
       <h1>Bookings</h1>
       <p className="muted">A booking becomes “Confirmed” only when the payment is verified with the payment gateway.</p>
-      {rows.length === 0 ? <p className="muted">No bookings yet. They will appear once online booking goes live.</p> : null}
+      {rows.length === 0 ? (
+        <div className="empty">
+          <strong>No bookings yet.</strong>
+          <span>They will appear here once online booking goes live.</span>
+        </div>
+      ) : null}
       {rows.map(({ b, student, enquiryId, pkg, who, startsAt }) => (
         <details key={b.id}>
           <summary>
@@ -63,6 +75,7 @@ export default async function BookingsPage() {
           </form>
         </details>
       ))}
+      <Pager path="/admin/bookings/" params={sp} page={page} hasNext={fetched.length > PER_PAGE} />
     </>
   );
 }

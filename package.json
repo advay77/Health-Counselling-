@@ -8,11 +8,22 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --env-file=.env.local scripts/migrate.mts",
     "db:seed": "tsx --env-file=.env.local scripts/seed.mts",
-    "staff:invite": "tsx --env-file=.env.local scripts/invite-staff.mts"
+    "staff:invite": "tsx --env-file=.env.local scripts/invite-staff.mts",
+    "test": "tsx --test tests/*.test.ts",
+    "test:smoke": "tsx scripts/smoke.mts",
+    "db:backup": "tsx --env-file=.env.local scripts/backup.mts"
   },
   "dependencies": {
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/api-logs": "^0.223.3",
+    "@opentelemetry/instrumentation": "^0.223.3",
+    "@opentelemetry/resources": "^2.12.2",
+    "@opentelemetry/sdk-logs": "^0.223.3",
+    "@opentelemetry/sdk-metrics": "^2.12.2",
+    "@opentelemetry/sdk-trace-base": "^2.12.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.121.0",
+    "@vercel/otel": "^2.3.0",
     "drizzle-orm": "^0.45.4",
     "next": "^15.5.7",
     "postgres": "^3.4.12",
@@ -30,5 +41,8 @@
     "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.16",
     "typescript": "^5.8.0"
+  },
+  "overrides": {
+    "postcss": "^8.5.35"
   }
 }

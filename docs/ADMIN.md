@@ -77,3 +77,37 @@ make a new one from the same page if needed.
 3. Later phases: the career counselling page and form (post to `/api/enquiries` with
    `vertical: "career"`), Razorpay (fills `payments`, confirms `bookings`), Google Meet links and
    reminders.
+
+## Production safeguards
+
+| What | Where |
+| --- | --- |
+| Security headers (CSP, HSTS, no framing, no sniffing) | `next.config.ts` |
+| Rate limit on the enquiry API: 5 per 10 minutes and 20 per day per connection, stored in Postgres so every server shares the count | `lib/rate-limit.ts`, table `rate_limits` |
+| Enquiry size limit (20 KB) and field limits | `app/api/enquiries/route.ts` |
+| Session cookies: `SameSite=Lax`, `Secure` in production | `lib/supabase/*`, `middleware.ts` |
+| Database: parameterised queries only (Drizzle), connection and idle timeouts | `db/index.ts` |
+| n8n calls: 8 s timeout; when n8n fails, the run stops and the rest wait for the next retry | `lib/outbox.ts` |
+| Blog reads cached on the server and cleared when a post is saved | `lib/blog.ts` |
+| JSON logs (search Vercel logs for `"event":"enquiry_created"`, `rate_limited`, `outbox_send_failed`) | `lib/log.ts` |
+| Request tracing (OpenTelemetry) for Vercel Observability, including p95 latency per route | `instrumentation.ts` |
+
+## Checks
+
+```bash
+npm test                      # unit tests
+npm run test:smoke            # checks the live site: pages, headers, admin protection, API, p95 timing
+npm run test:smoke -- http://localhost:3000
+```
+
+Run `npm run test:smoke` after every deploy. If it fails, use **Instant Rollback** in Vercel
+(Deployments → the previous one → Promote) to go back in seconds.
+
+## Backups
+
+The free Supabase plan does not keep downloadable backups. Either move to Supabase Pro (daily backups,
+7 days kept), or run this regularly and keep the folder somewhere private (it has students' data):
+
+```bash
+npm run db:backup             # writes backups/<date>/<table>.json
+```

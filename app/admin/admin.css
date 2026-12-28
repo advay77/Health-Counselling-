@@ -45,3 +45,10 @@
 .adm-auth{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
 .adm-auth .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;width:min(100%,380px);display:grid;gap:14px}
 @media (max-width:760px){.adm-shell{grid-template-columns:1fr}.adm-side{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.adm-side .me{margin-top:0;border:none}}
+.adm .pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;font-size:14px}
+.adm .pager a{font-weight:600}
+.adm .empty{display:flex;flex-direction:column;gap:4px;padding:28px 20px;text-align:center;border:1.5px dashed #D5E3DE;border-radius:14px;background:#FBFCFB;color:#40524F}
+.adm .empty strong{color:#0B2E2C;font-size:16px}
+.adm .skel{display:block;border-radius:10px;background:linear-gradient(90deg,#EEF3F1 25%,#F7FAF9 50%,#EEF3F1 75%);background-size:200% 100%;animation:adm-shimmer 1.2s linear infinite}
+@keyframes adm-shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.adm .skel{animation:none}}

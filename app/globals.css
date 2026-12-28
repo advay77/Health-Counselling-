@@ -37,3 +37,8 @@ a { -webkit-tap-highlight-color: transparent; }
 .prose table{width:100%;border-collapse:collapse;font-size:15px;min-width:420px}
 .prose th{background:#0B2E2C;color:#fff;text-align:left;padding:9px 12px}
 .prose td{padding:9px 12px;border-top:1px solid #E3EEEA;vertical-align:top;background:#fff}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:32px;font-size:15px;color:#40524F}
+.pager a{color:#0B2E2C;font-weight:700;text-decoration:none;border:1.5px solid #E3EEEA;background:#fff;border-radius:999px;padding:10px 18px}
+.skel-pulse{animation:skel-pulse 1.4s ease-in-out infinite}
+@keyframes skel-pulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.skel-pulse{animation:none}}

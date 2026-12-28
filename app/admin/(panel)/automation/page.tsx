@@ -26,7 +26,7 @@ export default async function AutomationPage() {
       )}
       <form action={sendNow} style={{ marginBottom: 16 }}><button type="submit">Send pending and retry failed now</button></form>
       {rows.length === 0 ? (
-        <p className="muted">No events yet.</p>
+        <div className="empty"><strong>No events yet.</strong><span>Each new enquiry adds an event here for n8n.</span></div>
       ) : (
         <div className="scroll">
           <table>

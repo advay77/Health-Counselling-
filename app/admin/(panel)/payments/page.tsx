@@ -18,7 +18,7 @@ export default async function PaymentsPage() {
       <h1>Payments</h1>
       <p className="muted">Filled in automatically by the payment gateway. Refunds are made from the gateway dashboard.</p>
       {rows.length === 0 ? (
-        <p className="muted">No payments yet. They will appear once online payment goes live.</p>
+        <div className="empty"><strong>No payments yet.</strong><span>They will appear once online payment goes live.</span></div>
       ) : (
         <div className="scroll">
           <table>

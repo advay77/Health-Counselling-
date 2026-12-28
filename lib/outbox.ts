@@ -3,6 +3,7 @@ import { createHmac } from "node:crypto";
 import { and, asc, eq, inArray, lte, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { outbox } from "@/db/schema";
+import { log } from "@/lib/log";
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
@@ -63,6 +64,10 @@ export async function deliverDue(limit = 20) {
           })
           .where(eq(outbox.id, ev.id));
         failed++;
+        log.warn("outbox_send_failed", { eventId: ev.id, event: ev.event, attempts, error: err });
+        // n8n is down or erroring: stop this run instead of waiting on every remaining event.
+        // They stay pending and are tried again on the next run.
+        break;
       }
     }
   });

@@ -4,6 +4,8 @@ import { z } from "zod";
 import { db } from "@/db";
 import { enquiries, packages } from "@/db/schema";
 import { makeReference, phoneKey } from "@/lib/format";
+import { log } from "@/lib/log";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { deliverDue, enqueue } from "@/lib/outbox";
 
 // Public endpoint used by the website's enquiry forms. Saves the enquiry, queues it for n8n, and
@@ -27,7 +29,11 @@ const Body = z.object({
   preferredPackage: optional(80),
   sessionLanguage: optional(40),
   message: optional(3000),
-  details: z.record(z.string().max(60), z.string().max(300)).optional().default({}),
+  details: z
+    .record(z.string().max(60), z.string().max(300))
+    .refine((d) => Object.keys(d).length <= 30, "Too many details")
+    .optional()
+    .default({}),
   consentPrivacy: z.boolean().optional().default(false),
   consentTerms: z.boolean().optional().default(false),
   consentParent: z.boolean().optional().default(false),
@@ -36,14 +42,43 @@ const Body = z.object({
   company: z.string().optional(),
 });
 
+const MAX_BODY_BYTES = 20_000;
+
 export async function POST(request: NextRequest) {
-  const json = await request.json().catch(() => null);
+  // A real enquiry is a few kilobytes. Refuse anything far bigger before reading it.
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) {
+    return NextResponse.json({ ok: false, error: "Request too large." }, { status: 413 });
+  }
+
+  // Bots: at most 5 enquiries per 10 minutes and 20 per day from one address.
+  const ip = clientIp(request.headers);
+  for (const [rule, limit, seconds] of [["enquiry-10m", 5, 600], ["enquiry-day", 20, 86400]] as const) {
+    const r = await rateLimit(rule, ip, limit, seconds);
+    if (!r.ok) {
+      return NextResponse.json(
+        { ok: false, error: "Too many enquiries from this connection. Please try again later or WhatsApp us." },
+        { status: 429, headers: { "Retry-After": String(r.retryAfter) } },
+      );
+    }
+  }
+
+  const raw = await request.text().catch(() => "");
+  if (raw.length > MAX_BODY_BYTES) return NextResponse.json({ ok: false, error: "Request too large." }, { status: 413 });
+  let json: unknown = null;
+  try {
+    json = JSON.parse(raw);
+  } catch {
+    json = null;
+  }
   const parsed = Body.safeParse(json);
   if (!parsed.success) {
     return NextResponse.json({ ok: false, error: "Please check the form.", fields: z.flattenError(parsed.error).fieldErrors }, { status: 400 });
   }
   const b = parsed.data;
-  if (b.company) return NextResponse.json({ ok: true, reference: makeReference("XX") });
+  if (b.company) {
+    log.info("enquiry_spam_trap", { vertical: b.vertical });
+    return NextResponse.json({ ok: true, reference: makeReference("XX") });
+  }
 
   const key = phoneKey(b.studentPhone);
   const prefix = b.vertical === "career" ? "CC" : "MC";
@@ -55,7 +90,10 @@ export async function POST(request: NextRequest) {
     .from(enquiries)
     .where(and(eq(enquiries.phoneKey, key), eq(enquiries.vertical, b.vertical), gte(enquiries.createdAt, since)))
     .limit(1);
-  if (recent) return NextResponse.json({ ok: true, reference: recent.reference, duplicate: true });
+  if (recent) {
+    log.info("enquiry_duplicate", { reference: recent.reference });
+    return NextResponse.json({ ok: true, reference: recent.reference, duplicate: true });
+  }
 
   const [pkg] = b.preferredPackage ? await db.select({ id: packages.id }).from(packages).where(eq(packages.slug, b.preferredPackage)).limit(1) : [];
   const consented = b.consentPrivacy || b.consentTerms || b.consentParent || b.consentMarketing;
@@ -96,6 +134,7 @@ export async function POST(request: NextRequest) {
   });
 
   // Send to n8n after replying, so a slow or offline n8n never delays or breaks the form.
-  after(() => deliverDue(5).catch(() => undefined));
+  log.info("enquiry_created", { reference, vertical: b.vertical });
+  after(() => deliverDue(5).catch((error) => log.error("outbox_delivery_failed", { error })));
   return NextResponse.json({ ok: true, reference });
 }

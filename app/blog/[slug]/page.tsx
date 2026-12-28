@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: post.title,
     description,
     alternates: { canonical: `/blog/${post.slug}/` },
-    openGraph: { type: "article", title: post.title, description, publishedTime: post.publishedAt?.toISOString(), images: post.coverImageUrl ? [post.coverImageUrl] : undefined },
+    openGraph: { type: "article", title: post.title, description, publishedTime: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined, images: post.coverImageUrl ? [post.coverImageUrl] : undefined },
   };
 }
 
@@ -35,8 +35,8 @@ export default async function PostPage({ params }: Props) {
     "@type": "Article",
     headline: post.title,
     description: post.excerpt ?? undefined,
-    datePublished: post.publishedAt?.toISOString(),
-    dateModified: post.updatedAt.toISOString(),
+    datePublished: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
+    dateModified: new Date(post.updatedAt).toISOString(),
     image: post.coverImageUrl ?? undefined,
     author: { "@type": "Organization", name: "Aatrye Counselling" },
     publisher: { "@type": "Organization", name: "Aatrye Counselling", logo: { "@type": "ImageObject", url: "https://www.aatryecounselling.in/logo.webp" } },
@@ -54,7 +54,7 @@ export default async function PostPage({ params }: Props) {
         <p style={{ margin: "14px 0 28px", color: "#6B7F7B", fontSize: 14 }}>
           {longDate(post.publishedAt)} · {readMinutes(post.body)} min read{post.state ? ` · ${post.state}` : ""}
         </p>
-        {post.coverImageUrl ? <img src={post.coverImageUrl} alt="" style={{ width: "100%", borderRadius: 20, marginBottom: 28 }} /> : null}
+        {post.coverImageUrl ? <img src={post.coverImageUrl} alt="" width={1280} height={720} fetchPriority="high" style={{ width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: 20, marginBottom: 28 }} /> : null}
         <BlogBody markdown={post.body} />
         <div style={{ marginTop: 40, background: "#0B2E2C", color: "#FFFFFF", borderRadius: 24, padding: "24px 26px", display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", justifyContent: "space-between" }}>
           <span style={{ fontFamily: display, fontSize: 22, fontWeight: 800 }}>Need help with your choice list?</span>

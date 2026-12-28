@@ -30,3 +30,4 @@ _ref/
 *.tsbuildinfo
 .vercel
 .env*
+backups/

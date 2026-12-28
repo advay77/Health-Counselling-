@@ -8,6 +8,7 @@ import {
   jsonb,
   pgEnum,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uniqueIndex,
@@ -225,6 +226,18 @@ export const testimonials = pgTable("testimonials", {
   published: boolean("published").notNull().default(false),
   ...timestamps,
 });
+
+/** Request counts per client and time window, used to slow down bots on public endpoints. */
+export const rateLimits = pgTable(
+  "rate_limits",
+  {
+    // A hash of the client's IP and the rule name; the IP itself is never stored.
+    key: text("key").notNull(),
+    windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
+    count: integer("count").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.key, t.windowStart] })],
+);
 
 /** Blog posts written in the admin panel. Body is Markdown; raw HTML in it is not rendered. */
 export const blogPosts = pgTable(

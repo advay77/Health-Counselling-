@@ -1,15 +1,29 @@
 import Link from "next/link";
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
+import { Pager, pageFrom } from "@/components/Pager";
 import { db } from "@/db";
 import { blogPosts } from "@/db/schema";
 import { requireStaff } from "@/lib/auth";
 import { indianStates } from "@/lib/data";
 import { istDateTime, label } from "@/lib/format";
 
-export default async function BlogAdminPage() {
+const PER_PAGE = 50;
+
+export default async function BlogAdminPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   await requireStaff(["admin"]);
-  const posts = await db.select().from(blogPosts).orderBy(desc(blogPosts.updatedAt));
-  const covered = new Set(posts.filter((p) => p.status === "published" && p.state).map((p) => p.state));
+  const sp = await searchParams;
+  const page = pageFrom(sp.page);
+  const [fetched, publishedStates] = await Promise.all([
+    db
+      .select({ id: blogPosts.id, title: blogPosts.title, slug: blogPosts.slug, state: blogPosts.state, vertical: blogPosts.vertical, status: blogPosts.status, updatedAt: blogPosts.updatedAt })
+      .from(blogPosts)
+      .orderBy(desc(blogPosts.updatedAt))
+      .limit(PER_PAGE + 1)
+      .offset((page - 1) * PER_PAGE),
+    db.selectDistinct({ state: blogPosts.state }).from(blogPosts).where(eq(blogPosts.status, "published")),
+  ]);
+  const posts = fetched.slice(0, PER_PAGE);
+  const covered = new Set(publishedStates.map((r) => r.state));
   const missing = indianStates.filter((s) => s !== "Outside India (NRI)" && !covered.has(s));
 
   return (
@@ -19,7 +33,7 @@ export default async function BlogAdminPage() {
         <Link href="/admin/blog/new/" className="btn">Write a new post</Link>
       </div>
       {posts.length === 0 ? (
-        <p className="muted">No posts yet.</p>
+        <div className="empty"><strong>No posts yet.</strong><span><Link href="/admin/blog/new/">Write the first post</Link>, for example a state guide.</span></div>
       ) : (
         <div className="scroll">
           <table>
@@ -38,6 +52,7 @@ export default async function BlogAdminPage() {
           </table>
         </div>
       )}
+      <Pager path="/admin/blog/" params={sp} page={page} hasNext={fetched.length > PER_PAGE} />
       <h2>States without a published post ({missing.length})</h2>
       <p className="muted">{missing.join(" · ") || "Every state has a post."}</p>
     </>

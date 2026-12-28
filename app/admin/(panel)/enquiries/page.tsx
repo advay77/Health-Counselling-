@@ -3,9 +3,11 @@ import { and, desc, eq, ilike, or, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { enquiries, enquiryStatus, staff, vertical } from "@/db/schema";
 import { isAdmin, requireStaff } from "@/lib/auth";
+import { Pager, pageFrom } from "@/components/Pager";
 import { istDateTime, label } from "@/lib/format";
 
-type Search = { status?: string; vertical?: string; q?: string };
+type Search = { status?: string; vertical?: string; q?: string; page?: string };
+const PER_PAGE = 50;
 
 export default async function EnquiriesPage({ searchParams }: { searchParams: Promise<Search> }) {
   const me = await requireStaff();
@@ -20,13 +22,16 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Pr
     where.push(or(ilike(enquiries.studentName, like), ilike(enquiries.studentPhone, like), ilike(enquiries.email, like), ilike(enquiries.reference, like))!);
   }
 
-  const rows = await db
+  const page = pageFrom(sp.page);
+  const fetched = await db
     .select({ e: enquiries, assignee: staff.name })
     .from(enquiries)
     .leftJoin(staff, eq(staff.id, enquiries.assignedToId))
     .where(and(...where))
     .orderBy(desc(enquiries.createdAt))
-    .limit(200);
+    .limit(PER_PAGE + 1)
+    .offset((page - 1) * PER_PAGE);
+  const rows = fetched.slice(0, PER_PAGE);
 
   return (
     <>
@@ -48,7 +53,10 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Pr
         <button type="submit">Filter</button>
       </form>
       {rows.length === 0 ? (
-        <p className="muted">No enquiries match.</p>
+        <div className="empty">
+          <strong>{q || sp.status || sp.vertical ? "No enquiries match these filters." : "No enquiries yet."}</strong>
+          <span>{q || sp.status || sp.vertical ? <Link href="/admin/enquiries/">Clear filters</Link> : "New enquiries from the website form show up here."}</span>
+        </div>
       ) : (
         <div className="scroll">
           <table>
@@ -69,7 +77,7 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Pr
           </table>
         </div>
       )}
-      {rows.length === 200 ? <p className="muted">Showing the latest 200. Use search or filters to narrow down.</p> : null}
+      <Pager path="/admin/enquiries/" params={sp} page={page} hasNext={fetched.length > PER_PAGE} />
     </>
   );
 }

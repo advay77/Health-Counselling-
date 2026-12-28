@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageShell } from "@/components/PageShell";
-import { publishedPosts, longDate } from "@/lib/blog";
+import { Pager, pageFrom } from "@/components/Pager";
+import { longDate, publishedPage, publishedStates } from "@/lib/blog";
 import { display } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -10,11 +11,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog/" },
 };
 
-export default async function BlogPage({ searchParams }: { searchParams: Promise<{ state?: string }> }) {
-  const { state } = await searchParams;
-  const all = await publishedPosts();
-  const states = [...new Set(all.map((p) => p.state).filter((s): s is string => Boolean(s)))].sort();
-  const posts = state ? all.filter((p) => p.state === state) : all;
+export default async function BlogPage({ searchParams }: { searchParams: Promise<{ state?: string; page?: string }> }) {
+  const sp = await searchParams;
+  const state = sp.state?.slice(0, 60);
+  const page = pageFrom(sp.page);
+  const [{ posts, hasNext }, states] = await Promise.all([publishedPage(page, state ?? null), publishedStates()]);
 
   return (
     <PageShell>
@@ -33,12 +34,18 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
         ) : null}
 
         {posts.length === 0 ? (
-          <p style={{ marginTop: 32, color: "#40524F" }}>New guides are on the way. Meanwhile, <Link href="/contact/" style={{ color: "#0D9488", fontWeight: 700 }}>ask a counsellor</Link>.</p>
+          <div style={{ marginTop: 32, padding: "40px 24px", textAlign: "center", background: "#FFFFFF", border: "1.5px dashed #D5E3DE", borderRadius: 22, color: "#40524F" }}>
+            <p style={{ margin: 0, fontFamily: display, fontSize: 22, fontWeight: 800, color: "#0B2E2C" }}>{state ? `No ${state} guide yet.` : "New guides are on the way."}</p>
+            <p style={{ margin: "8px 0 0" }}>
+              {state ? <><Link href="/blog/" style={{ color: "#0D9488", fontWeight: 700 }}>See all guides</Link> or </> : "Meanwhile, "}
+              <Link href="/contact/" style={{ color: "#0D9488", fontWeight: 700 }}>ask a counsellor</Link>.
+            </p>
+          </div>
         ) : (
           <div style={{ marginTop: 24, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))", gap: 18 }}>
             {posts.map((p) => (
               <Link key={p.slug} href={`/blog/${p.slug}/`} className="lift" style={{ textDecoration: "none", color: "#0B2E2C", background: "#FFFFFF", border: "1px solid #E3EEEA", borderRadius: 22, overflow: "hidden", display: "flex", flexDirection: "column" }}>
-                {p.coverImageUrl ? <img src={p.coverImageUrl} alt="" loading="lazy" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover" }} /> : null}
+                {p.coverImageUrl ? <img src={p.coverImageUrl} alt="" loading="lazy" decoding="async" width={1280} height={720} style={{ width: "100%", height: "auto", aspectRatio: "16 / 9", objectFit: "cover" }} /> : null}
                 <span style={{ padding: 22, display: "flex", flexDirection: "column", gap: 8 }}>
                   {p.state ? <span style={{ alignSelf: "flex-start", fontSize: 12, fontWeight: 700, color: "#0D9488", background: "#E6F4EF", padding: "4px 10px", borderRadius: 999 }}>{p.state}</span> : null}
                   <span style={{ fontFamily: display, fontSize: 22, fontWeight: 800, lineHeight: 1.2 }}>{p.title}</span>
@@ -49,6 +56,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
             ))}
           </div>
         )}
+        <Pager path="/blog/" params={{ state }} page={page} hasNext={hasNext} />
       </section>
     </PageShell>
   );

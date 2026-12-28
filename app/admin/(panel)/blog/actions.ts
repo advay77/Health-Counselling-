@@ -1,7 +1,7 @@
 "use server";
 
 import { and, eq, ne } from "drizzle-orm";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/db";
@@ -74,6 +74,7 @@ export async function saveBlogPost(_prev: SaveState, form: FormData): Promise<Sa
   }
   await audit(me.id, existing ? "update" : "create", "blog_post", id, { title: values.title, slug, status });
 
+  revalidateTag("blog");
   revalidatePath("/blog/");
   revalidatePath(`/blog/${slug}/`);
   if (existing && existing.slug !== slug) revalidatePath(`/blog/${existing.slug}/`);
@@ -87,6 +88,7 @@ export async function deleteBlogPost(form: FormData) {
   const id = z.uuid().parse(form.get("id"));
   const [row] = await db.delete(blogPosts).where(eq(blogPosts.id, id)).returning({ slug: blogPosts.slug });
   await audit(me.id, "delete", "blog_post", id);
+  revalidateTag("blog");
   revalidatePath("/blog/");
   if (row) revalidatePath(`/blog/${row.slug}/`);
   redirect("/admin/blog/");

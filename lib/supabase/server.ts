@@ -13,6 +13,7 @@ function env(name: string) {
 export async function supabaseServer() {
   const store = await cookies();
   return createServerClient(env("NEXT_PUBLIC_SUPABASE_URL"), env("NEXT_PUBLIC_SUPABASE_ANON_KEY"), {
+    cookieOptions: { sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/" },
     cookies: {
       getAll: () => store.getAll(),
       setAll: (list) => {

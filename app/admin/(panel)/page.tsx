@@ -34,7 +34,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
       </div>
       <h2>Latest enquiries</h2>
       {recent.length === 0 ? (
-        <p className="muted">No enquiries yet.</p>
+        <div className="empty"><strong>No enquiries yet.</strong><span>They show up here as soon as someone fills the website form.</span></div>
       ) : (
         <div className="scroll">
           <table>

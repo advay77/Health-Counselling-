@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { publishedPosts } from "@/lib/blog";
+import { allPublishedSlugs } from "@/lib/blog";
 
 const base = "https://www.aatryecounselling.in";
 
@@ -15,9 +15,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: path === "" ? 1 : path === "/services" || path === "/contact" ? 0.8 : 0.6,
   }));
   // If the database cannot be reached, still serve the fixed pages.
-  const posts = await publishedPosts().catch(() => []);
+  const posts = await allPublishedSlugs().catch(() => []);
   return [
     ...pages,
-    ...posts.map((p) => ({ url: `${base}/blog/${p.slug}/`, lastModified: p.updatedAt, changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...posts.map((p) => ({ url: `${base}/blog/${p.slug}/`, lastModified: new Date(p.updatedAt), changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 }

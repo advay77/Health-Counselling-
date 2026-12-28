@@ -37,7 +37,7 @@ export default async function AvailabilityPage() {
       </form>
       <h2>Upcoming slots</h2>
       {slots.length === 0 ? (
-        <p className="muted">No upcoming slots.</p>
+        <div className="empty"><strong>No upcoming slots.</strong><span>Add slots above so students can book a time.</span></div>
       ) : (
         <div className="scroll">
           <table>
