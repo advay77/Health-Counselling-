@@ -33,9 +33,14 @@ const badLink = await get("/admin/auth/confirm/?token_hash=bad&type=invite");
 check((badLink.headers.get("location") ?? "").includes("error=link-invalid"), "a fake invite link is refused");
 
 const api = (body: string) => get("/api/enquiries/", { method: "POST", headers: { "content-type": "application/json" }, body });
-check((await api("{}")).status === 400, "API rejects an empty enquiry");
-check((await api("not json")).status === 400, "API rejects malformed JSON");
-check((await api(JSON.stringify({ vertical: "medical", studentName: "x".repeat(30_000) }))).status === 413, "API refuses oversized requests");
+// 429 also counts as refused: running the smoke test twice in 10 minutes trips the rate limit.
+const refused = (status: number) => status === 400 || status === 429;
+const empty = (await api("{}")).status;
+check(refused(empty), "API rejects an empty enquiry", String(empty));
+const malformed = (await api("not json")).status;
+check(refused(malformed), "API rejects malformed JSON", String(malformed));
+const big = (await api(JSON.stringify({ vertical: "medical", studentName: "x".repeat(30_000) }))).status;
+check(big === 413, "API refuses oversized requests", String(big));
 check((await get("/api/enquiries/")).status === 405, "API refuses GET");
 
 // Response times for the home page and the blog: p50 and p95 of 20 requests each.
