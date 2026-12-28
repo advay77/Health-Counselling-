@@ -15,12 +15,61 @@ const HELP = `## Heading       → section heading
 | --- | --- |
 | cell | cell |`;
 
+// Section outline for a state guide. Headings only: the counsellor writes the facts for the
+// current year, so nothing out of date or invented goes live.
+const stateGuide = (state: string) => `## NEET UG counselling in ${state} at a glance
+
+Write two or three lines: who runs counselling in ${state}, which quotas it covers, and when it usually starts.
+
+## Who can apply for the ${state} state quota
+
+- Domicile rule:
+- Who is not eligible:
+
+## Seats and quotas
+
+| Quota | Who runs it | Seats (approx.) |
+| --- | --- | --- |
+| All India Quota (15%) | MCC |  |
+| State quota (85%) |  |  |
+| Private and management |  |  |
+
+## Documents you need
+
+- NEET scorecard and admit card
+- Class 10 and 12 mark sheets
+- Domicile certificate
+- Category certificate (if applicable)
+
+## Fees
+
+## Counselling rounds, step by step
+
+1. Registration:
+2. Choice filling:
+3. Seat allotment:
+4. Reporting:
+
+## Mistakes students make in ${state}
+
+## How Aatrye can help
+
+Need help with your choice list for ${state}? [Book a free call](/contact/).
+`;
+
 export function BlogEditor({ post, states }: { post?: BlogPost; states: string[] }) {
   const [state, action, pending] = useActionState<SaveState, FormData>(saveBlogPost, {});
   const intent = useRef<HTMLInputElement>(null);
   const [title, setTitle] = useState(post?.title ?? "");
   const [body, setBody] = useState(post?.body ?? "");
   const [tab, setTab] = useState<"write" | "preview">("write");
+  const stateRef = useRef<HTMLSelectElement>(null);
+  const useTemplate = () => {
+    const state = stateRef.current?.value || "your state";
+    if (body.trim() && !confirm("Replace the current text with the state guide outline?")) return;
+    setBody(stateGuide(state));
+    if (!title.trim() && stateRef.current?.value) setTitle(`NEET UG counselling in ${state} ${new Date().getFullYear() + 1}: complete guide`);
+  };
   const words = body.trim() ? body.trim().split(/\s+/).length : 0;
   const published = post?.status === "published";
   const submitAs = (v: string) => () => {
@@ -34,7 +83,7 @@ export function BlogEditor({ post, states }: { post?: BlogPost; states: string[]
       {state.error ? <p className="note full" role="alert">{state.error}</p> : null}
       <label className="full">Title<input name="title" required value={title} onChange={(e) => setTitle(e.target.value)} placeholder="NEET UG counselling in Uttar Pradesh 2027: complete guide" /></label>
       <label>State
-        <select name="state" defaultValue={post?.state ?? ""}>
+        <select name="state" ref={stateRef} defaultValue={post?.state ?? ""}>
           <option value="">Not about one state</option>
           {states.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
@@ -53,6 +102,7 @@ export function BlogEditor({ post, states }: { post?: BlogPost; states: string[]
         <span className="row">
           <button type="button" className={tab === "write" ? "" : "secondary"} onClick={() => setTab("write")}>Write</button>
           <button type="button" className={tab === "preview" ? "" : "secondary"} onClick={() => setTab("preview")}>Preview</button>
+          <button type="button" className="secondary" onClick={useTemplate}>Use state guide outline</button>
         </span>
         <span className="muted">{words} words · about {Math.max(0, Math.round((words / 500) * 10) / 10)} page{words > 500 ? "s" : ""}</span>
       </div>
