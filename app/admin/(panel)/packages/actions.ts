@@ -1,7 +1,7 @@
 "use server";
 
 import { eq } from "drizzle-orm";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
 import { db } from "@/db";
 import { packages, vertical } from "@/db/schema";
@@ -52,6 +52,7 @@ export async function createPackage(form: FormData) {
   const [row] = await db.insert(packages).values({ ...values, slug }).returning({ id: packages.id });
   await audit(me.id, "create", "package", row.id, values);
   revalidatePath("/admin/packages/");
+  revalidateTag("packages");
 }
 
 export async function updatePackage(form: FormData) {
@@ -61,4 +62,5 @@ export async function updatePackage(form: FormData) {
   await db.update(packages).set(values).where(eq(packages.id, id));
   await audit(me.id, "update", "package", id, values);
   revalidatePath("/admin/packages/");
+  revalidateTag("packages");
 }

@@ -27,7 +27,7 @@ export function Footer() {
             <img src="/logo.webp" width={640} height={218} alt="Aatrye Consultancy" style={{ height: 44, width: "auto", display: "block" }} />
           </div>
           <p style={{ margin: "18px 0 22px", fontSize: 15, lineHeight: 1.7 }}>
-            Medical admission counselling for NEET UG &amp; PG: state and all-India quota, NRI and management seats, from Delhi.
+            NEET UG &amp; PG admission counselling, and career counselling for students from Class 9 to college. From Delhi, online across India.
           </p>
           <Link href="/contact" className="btn shine" style={{ display: "inline-block", background: "#FF6B4A", color: "#1F0C06", textDecoration: "none", fontWeight: 700, padding: "14px 22px", borderRadius: 999 }}>
             Book a free call <span className="arrow" style={{ display: "inline-block" }}>→</span>
@@ -44,7 +44,8 @@ export function Footer() {
           <p style={{ margin: "0 0 16px", fontWeight: 700, color: "#FFFFFF" }}>Explore</p>
           <div style={{ display: "flex", flexDirection: "column", gap: 12, fontSize: 15 }}>
             <Link href="/" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Home</Link>
-            <Link href="/services" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Services</Link>
+            <Link href="/services" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Medical counselling</Link>
+            <Link href="/career-counselling" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Career counselling</Link>
             <Link href="/courses" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Courses</Link>
             <Link href="/blog" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>Blog</Link>
             <Link href="/about" className="navlink" style={{ color: "#B9D6CE", textDecoration: "none", alignSelf: "flex-start" }}>About</Link>

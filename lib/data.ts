@@ -15,7 +15,8 @@ export const indianStates = [
 
 export const nav = [
   { href: "/", key: "home", label: "Home" },
-  { href: "/services", key: "services", label: "Services" },
+  { href: "/services", key: "services", label: "Medical" },
+  { href: "/career-counselling", key: "career", label: "Career" },
   { href: "/courses", key: "courses", label: "Courses" },
   { href: "/blog", key: "blog", label: "Blog" },
   { href: "/about", key: "about", label: "About" },

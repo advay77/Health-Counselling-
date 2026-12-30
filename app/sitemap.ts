@@ -7,7 +7,7 @@ const base = "https://www.aatryecounselling.in";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const paths = ["", "/services", "/courses", "/blog", "/about", "/contact", "/privacy-policy", "/terms-of-service", "/payment-terms"];
+  const paths = ["", "/services", "/career-counselling", "/courses", "/blog", "/about", "/contact", "/privacy-policy", "/terms-of-service", "/payment-terms"];
   const pages: MetadataRoute.Sitemap = paths.map((path) => ({
     url: `${base}${path}/`,
     lastModified: new Date("2026-12-27"),
