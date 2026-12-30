@@ -10,7 +10,7 @@ const check = (ok: boolean, what: string, detail = "") => {
 };
 const get = (path: string, init?: RequestInit) => fetch(base + path, { redirect: "manual", signal: AbortSignal.timeout(20_000), ...init });
 
-for (const path of ["/", "/services/", "/courses/", "/blog/", "/blog/?page=2", "/blog/?page=abc", "/about/", "/contact/", "/privacy-policy/", "/terms-of-service/", "/payment-terms/", "/sitemap.xml", "/robots.txt"]) {
+for (const path of ["/", "/services/", "/career-counselling/", "/courses/", "/blog/", "/blog/?page=2", "/blog/?page=abc", "/about/", "/contact/", "/privacy-policy/", "/terms-of-service/", "/payment-terms/", "/sitemap.xml", "/robots.txt"]) {
   const res = await get(path);
   check(res.status === 200, `GET ${path}`, String(res.status));
 }
